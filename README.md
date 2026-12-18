@@ -17,7 +17,7 @@
 
 - 🎧 Currently building **Kcord**, a text, voice and video chat app for friend groups
 - 🌐 I handle everything solo: web, desktop (Electron) and serverless backend (Vercel)
-- 🎵 In my free time I make music bots and small tools
+- 🎵 In my free time I make music apps and small tools
 - 🌱 Exploring WebRTC, real-time apps and UI animations
 - 💬 Ask me about: Firebase, WebRTC, Electron, vanilla JS
 
@@ -52,10 +52,14 @@ A Discord-style chat app. Single-page web app + Windows desktop app + Vercel ser
 </td>
 <td width="50%" valign="top">
 
-#### 🎵 k-music
-A music project written in Python.
+#### 🎵 [k-music](https://github.com/Nova6301/k-music)
+A self-hosted music player web app.
 
-`Python`
+- Search and stream from YouTube Music
+- Mobile-friendly player UI
+- Local audio cache for faster playback
+
+`Python` `Flask` `yt-dlp` `ytmusicapi`
 
 </td>
 </tr>
