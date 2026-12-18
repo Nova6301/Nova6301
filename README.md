@@ -57,18 +57,6 @@ A music project written in Python.
 
 `Python`
 
-<br/>
-
-#### 🌐 cryzen-site
-Website for Cryzen.
-
-`HTML` `CSS`
-
-<br/>
-
-#### 🖥️ sunucusitesi
-A server showcase website.
-
 </td>
 </tr>
 </table>
