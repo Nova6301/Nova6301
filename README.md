@@ -66,6 +66,23 @@ A self-hosted music player web app.
 
 </td>
 </tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### 🧰 [Khub](https://github.com/Nova6301/Khub)
+An all-in-one Windows PC tool.
+
+- Cleanup, startup manager and a folder-by-folder view of disk space
+- System info and disk health from SMART data
+- Sound on several outputs at once, macro recorder and auto clicker
+- One-click in-app updates, English and Turkish UI
+
+`C#` `WPF` `Core Audio` `Inno Setup`
+
+<a href="https://github.com/Nova6301/Khub/releases/latest">⬇️ Download</a> · <a href="https://github.com/Nova6301/Khub">📖 Repo</a>
+
+</td>
+</tr>
 </table>
 
 ---
