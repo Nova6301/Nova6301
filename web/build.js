@@ -1,6 +1,6 @@
 // Writes the website into ../site, in Turkish and English. Run: node web/build.js
-// Texts: home.js (home page), projects.js (the projects), khub.js (the long Khub page). Drawings: art.js. Behaviour: app.js. Look: style.css
-const fs = require('fs'), path = require('path'), { HOME, PROJECTS } = require('./projects.js'), { tr, en, GH, DL } = require('./khub.js'), { LIVE } = require('./home.js'), { defs, solid, flat, scene, box, ART } = require('./art.js');
+// Texts: home.js (home page), projects.js (the projects), khub.js (the long Khub page). Drawings: art.js. The 3D world: world.js (boot.js decides if it runs). Behaviour: app.js. Look: style.css
+const fs = require('fs'), path = require('path'), { HOME, PROJECTS } = require('./projects.js'), { tr, en, GH, DL } = require('./khub.js'), { LIVE } = require('./home.js'), { defs, scene, box } = require('./art.js');
 const OUT = path.join(__dirname, '..', 'site'), BASE = 'https://klydo-dev.vercel.app', ME = 'https://github.com/Nova6301';
 const MARK = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#ffc53d"/><path fill="#17131f" d="M19 17h9v30h-9zM31 32l12-15h11L42 32l12 15H43z"/></svg>';
 const THEMES = ['classic', 'classiclight', 'win', 'light', 'amber', 'green'], IDS = ['klydo', ...PROJECTS.map(p => p.id)];
@@ -27,7 +27,7 @@ function head(t, id, title, desc, ld) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${meta}<meta name="theme-color" content="${{ khub: '#0b57c4', kcord: '#26106b', 'k-music': '#8f1238' }[id] || '#103c4d'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+<link rel="stylesheet" href="/style.css"><script src="/boot.js"></script><script src="/world.js" defer></script><script src="/app.js" defer></script>
 </head>`;
 }
 const header = (t, id) => `<a class="skip" href="#main">${t.skip}</a>
@@ -35,39 +35,32 @@ const header = (t, id) => `<a class="skip" href="#main">${t.skip}</a>
 const person = { '@type': 'Person', '@id': BASE + '/#klydo', name: 'Klydo', url: BASE + '/', sameAs: [ME] };
 const crumb = (t, p) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Klydo', item: abs(t.lang, '') }, { '@type': 'ListItem', position: 2, name: p.name, item: abs(t.lang, p.id) }] });
 const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: strip(f[1]) } })) });
-const X = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.500 1.500l11 11M12.500 1.500l-11 11" stroke="currentColor" stroke-width="2.500"/></svg>';
 
 function homePage(t) {
   const h = HOME[t.lang], v = LIVE[t.lang], url = id => t.dir + '/' + id;
   const ld = [{ '@type': 'WebSite', name: 'Klydo', url: BASE + '/', inLanguage: ['tr', 'en'], publisher: { '@id': person['@id'] } }, person,
     { '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(t.lang, p.id) })) }];
-  const win = (id, name, inner, act) => `<section class="w c-${id}" id="w-${id}" aria-label="${name}" hidden><div class="bar"><span>${name}</span><button type="button" class="x" aria-label="${v.close}">${X}</button></div>${inner}<div class="act">${act}</div></section>`;
-  const act = (p, note) => `<a class="go" href="${p.href}">${p[t.lang].go}</a><a href="${url(p.id)}">${v.all}</a>${note ? `<span class="note">${note}</span>` : ''}`;
-  const [khub, kcord, music] = PROJECTS;
+  const stop = (id, inner, extra = '') => `<section class="stop scene c-${id}" id="${id}" data-now="${id}" data-say="${v.say[id]}">${scene(id, v.say[id])}<div class="hold"><div class="intro">${inner}</div>${extra}</div></section>`;
+  /* the round map: the islands stand on a ring, the pointer goes around with the flight */
+  const map = `<nav class="map" aria-label="${v.map}"><i aria-hidden="true"></i>${[['klydo', 'Klydo'], ...PROJECTS.map(p => [p.id, p.name]), ['who', v.whoMap]].map(m => `<a class="m-${m[0]}" href="#${m[0]}"><span>${m[1]}</span></a>`).join('')}</nav>`;
   return head(t, '', h.title, h.desc, ld) + `
-<body class="c-klydo home" data-now="klydo">
+<body class="c-klydo home">
 ${defs(IDS)}
 ${header(t, '')}
-<main class="scene" id="main">
-${scene(IDS, v.title, v.say.klydo)}
-<div class="intro"><p>${v.lead}</p><a class="more" id="who" href="${ME}">${v.who}</a></div>
-<div class="shelf"><div class="boxes">${PROJECTS.map((p, i) => box(p, t.lang, 'r' + (i + 1), url(p.id))).join('')}</div></div>
-${win('khub', 'Khub', `<div class="in"><div class="g">${[['cpu', '#4fa8ff'], ['ram', '#9d8bff'], ['gpu', '#3ddba0']].map(m => `<div><small>${v[m[0]]}</small><b></b><svg viewBox="0 0 156 42" preserveAspectRatio="none" aria-hidden="true"><path fill="${m[1]}" opacity=".22"/><path fill="none" stroke="${m[1]}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`).join('')}</div>
-<div class="row">${ART.fan}<div><label for="fr">${v.fan}: <span id="fs"></span></label><input type="range" id="fr" min="20" max="100" value="45"></div><b id="ft"></b></div>
-<div class="row two-col"><div><strong id="ct">${v.junk}</strong><div class="pb"><i id="cb"></i></div></div><button type="button" class="btn" id="cl">${v.doClean}</button></div></div>`, act(khub, v.demo))}
-${win('kcord', v.room, `<div class="in chat" id="scr"><div id="msgs" aria-live="polite"></div></div><div class="chips" id="chips">${v.chips.map(c => `<button type="button">${c}</button>`).join('')}</div><form id="f"><input id="q" placeholder="${v.write}" autocomplete="off" maxlength="200" aria-label="${v.msg}"></form>`, act(kcord))}
-${win('k-music', 'K Music', `<div class="in tune"><div class="disc">${ART.record}</div><div><div id="eq" aria-hidden="true">${'<i></i>'.repeat(26)}</div><div id="tr">${v.songs.map((s, i) => `<button type="button" class="tr" aria-pressed="false" data-i="${i}">${s}<span>${v.play}</span></button>`).join('')}</div></div></div>`, act(music, v.tunes))}
-${win('note', v.file, `<div class="in">${h.about.map(p => `<p>${p}</p>`).join('')}<p>${h.foot}</p></div>`, `<a class="go" href="${ME}">${v.github}</a>`)}
+<main class="world" id="main" data-world="home">
+${stop('klydo', `<h1><span class="vh">${v.title}. </span>${v.lead}</h1>`, `<div class="shelf"><p class="pick">${v.pick}</p><div class="boxes">${PROJECTS.map((p, i) => box(p, t.lang, 'r' + (i + 1), '#' + p.id)).join('')}</div></div>`)}
+${PROJECTS.map(p => stop(p.id, `<h2 class="big"><span class="vh">${p.name}: </span>${p[t.lang].line}</h2><p>${p[t.lang].text.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta"><a class="go" href="${p.href}">${p[t.lang].go}</a><a class="more" href="${url(p.id)}">${v.all}</a></p>`)).join('\n')}
+<section class="stop last" id="who" data-now="klydo" data-say="${v.say.who}"><div class="hold"><div class="intro"><h2 class="big">${v.whoT}</h2>${h.about.map(p => `<p>${p}</p>`).join('')}<p class="cta"><a class="go" href="${ME}">${v.github}</a><a class="more" href="#klydo">${v.top}</a></p><p class="small">${h.foot}</p></div></div></section>
+${map}
 </main>
-<script type="application/json" id="words">${JSON.stringify(v).replace(/</g, '\\u003c')}</script>
 </body>
 </html>
 `;
 }
 /* top of a project page: the same landscape in the colours of the project, with its box on the shelf */
-const hero = (t, p, lead, cta, small) => `<div class="scene">
-${scene([p.id], p.name + ': ' + p[t.lang].line)}
-<div class="intro"><p class="big">${p[t.lang].line}</p><p>${lead.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta">${cta}</p><p class="small">${small}</p></div>
+const hero = (t, p, lead, cta, small) => `<div class="scene hero" data-world="${p.id.replace('k-', '')}" data-say="${LIVE[t.lang].say[p.id]}">
+${scene(p.id)}
+<div class="intro"><h1 class="big"><span class="vh">${p.name}: </span>${p[t.lang].line}</h1><p>${lead.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta">${cta}</p><p class="small">${small}</p></div>
 <div class="shelf"><button type="button" class="turn" hidden>${t.lang === 'tr' ? 'Kutuyu çevir' : 'Turn the box'}</button><div class="boxes">${box(p, t.lang, 'large', '', t.lang === 'tr' ? 'Kutunun içinden çıkanlar' : 'What is in the box')}</div></div>
 </div>`;
 const faq = (t, list, id) => `<section class="band wrap split" id="${id}"><h2>${t.faqT}</h2><div>${list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
@@ -118,7 +111,7 @@ for (const t of [tr, en]) {
   put(path.join(d, 'index.html'), homePage(t));
   for (const p of PROJECTS) put(path.join(d, p.id + '.html'), p.own ? khubPage(t, p) : projectPage(t, p));
 }
-put('404.html', head(tr) + `\n<body class="c-klydo page nf" data-now="klydo">\n${defs(['klydo'])}\n${header(tr, null)}\n<main class="scene" id="main">\n${scene(['klydo'], tr.nfT)}\n<div class="intro"><p class="big">${tr.nfT}</p><p>${tr.nfP}</p><p class="cta"><a class="go" href="/">${tr.nfB}</a><a class="more" href="/en" lang="en">${en.nfT}. ${en.nfB}</a></p></div>\n</main>\n</body>\n</html>\n`);
+put('404.html', head(tr) + `\n<body class="c-klydo page nf" data-now="klydo">\n${defs(['klydo'])}\n${header(tr, null)}\n<main class="scene hero" id="main" data-world="klydo">\n${scene('klydo')}\n<div class="intro"><h1 class="big">${tr.nfT}</h1><p>${tr.nfP}</p><p class="cta"><a class="go" href="/">${tr.nfB}</a><a class="more" href="/en" lang="en">${en.nfT}. ${en.nfB}</a></p></div>\n</main>\n</body>\n</html>\n`);
 put('favicon.svg', MARK);
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 const day = new Date().toISOString().slice(0, 10), pages = ['', ...PROJECTS.map(p => p.id)];
@@ -128,7 +121,7 @@ put('.well-known/security.txt', `Contact: ${ME}\nExpires: ${exp.toISOString().sl
 /* only the site's own script and style files may run; nothing inline, nothing from outside, and nothing may be sent anywhere */
 const csp = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests";
 put('vercel.json', JSON.stringify({ $schema: 'https://openapi.vercel.sh/vercel.json', framework: null, buildCommand: null, installCommand: null, outputDirectory: '.', cleanUrls: true, trailingSlash: false,
-  headers: [{ source: '/(.*)', headers: [['Content-Security-Policy', csp], ['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()'], ['Cross-Origin-Opener-Policy', 'same-origin'], ['Cross-Origin-Resource-Policy', 'same-site'], ['Access-Control-Allow-Origin', BASE]].map(h => ({ key: h[0], value: h[1] })) },
+  headers: [{ source: '/(.*)', headers: [['Content-Security-Policy', csp], ['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'], ['Cross-Origin-Opener-Policy', 'same-origin'], ['Cross-Origin-Resource-Policy', 'same-site'], ['Access-Control-Allow-Origin', BASE]].map(h => ({ key: h[0], value: h[1] })) },
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }] }, null, 2) + '\n');
-for (const f of ['style.css', 'app.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
+for (const f of ['style.css', 'boot.js', 'world.js', 'app.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
 console.log('site written');
