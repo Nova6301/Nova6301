@@ -102,6 +102,7 @@ function head(t, id, title, desc, ld) {
 <link rel="canonical" href="${abs(t.lang, id)}">
 <link rel="alternate" hreflang="tr" href="${abs('tr', id)}"><link rel="alternate" hreflang="en" href="${abs('en', id)}"><link rel="alternate" hreflang="x-default" href="${abs('en', id)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="vFsb7puAIoa29sbzz-UjhWCdhtkSgpvbGrwnwEKN01U">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Klydo"><meta property="og:url" content="${abs(t.lang, id)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${BASE}/og/${id || 'home'}-${t.lang}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${t.lang === 'tr' ? 'tr_TR' : 'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>
 ` : `<title>${t.nfT} · Klydo</title><meta name="robots" content="noindex">\n`;
