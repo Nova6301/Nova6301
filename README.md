@@ -5,6 +5,7 @@
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=9B59B6&center=true&vCenter=true&width=520&lines=Hey%2C+I'm+Klydo+%F0%9F%91%8B;I+build+chat+apps+for+friend+groups;WebRTC+%C2%B7+Firebase+%C2%B7+Rust;Currently+building%3A+Kcord+%F0%9F%8E%A7" alt="Typing SVG" /></a>
 
 <p>
+  <a href="https://klydo-dev.vercel.app/en"><img src="https://img.shields.io/badge/My%20website-All%20projects-6E5CF0?style=flat-square" alt="My website with all projects"/></a>
   <a href="https://kcord.vercel.app"><img src="https://img.shields.io/badge/Kcord-Try%20it%20live-5865F2?style=flat-square&logo=vercel&logoColor=white" alt="Try Kcord"/></a>
   <img src="https://komarev.com/ghpvc/?username=Nova6301&label=Profile%20views&color=9B59B6&style=flat-square" alt="Profile views"/>
 </p>

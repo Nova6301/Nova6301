@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K Music: open source music player that runs on your own PC</title>
+<meta name="description" content="K Music is a self-hosted, open source music player with YouTube Music search, favorites, playlists and lyrics.">
+<link rel="canonical" href="https://klydo-dev.vercel.app/en/k-music">
+<link rel="alternate" hreflang="tr" href="https://klydo-dev.vercel.app/k-music"><link rel="alternate" hreflang="en" href="https://klydo-dev.vercel.app/en/k-music"><link rel="alternate" hreflang="x-default" href="https://klydo-dev.vercel.app/en/k-music">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Klydo"><meta property="og:url" content="https://klydo-dev.vercel.app/en/k-music"><meta property="og:title" content="K Music: open source music player that runs on your own PC"><meta property="og:description" content="K Music is a self-hosted, open source music player with YouTube Music search, favorites, playlists and lyrics."><meta property="og:image" content="https://klydo-dev.vercel.app/og/k-music-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://klydo-dev.vercel.app/#klydo","name":"Klydo","url":"https://klydo-dev.vercel.app/","sameAs":["https://github.com/Nova6301"]},{"@type":"SoftwareSourceCode","name":"K Music","url":"https://klydo-dev.vercel.app/en/k-music","description":"K Music is a self-hosted, open source music player with YouTube Music search, favorites, playlists and lyrics.","image":"https://klydo-dev.vercel.app/img/k-music.webp","author":{"@id":"https://klydo-dev.vercel.app/#klydo"},"codeRepository":"https://github.com/Nova6301/k-music","programmingLanguage":"Python","license":"https://github.com/Nova6301/k-music/blob/main/LICENSE"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Klydo","item":"https://klydo-dev.vercel.app/en"},{"@type":"ListItem","position":2,"name":"K Music","item":"https://klydo-dev.vercel.app/en/k-music"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I open it on my phone?","acceptedAnswer":{"@type":"Answer","text":"While K Music runs on your PC, type the IP address of the PC followed by :5000 in the browser of a phone on the same Wi-Fi."}},{"@type":"Question","name":"What should I keep in mind?","acceptedAnswer":{"@type":"Answer","text":"This is a personal project made for learning. Respect YouTube’s terms and the rights of artists; download only what you are allowed to."}}]}]}</script>
+<meta name="theme-color" content="#0b0d11">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top"><div class="brand"><a href="/en"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#6e5cf0"/><path fill="#fff" d="M19 17h9v30h-9zM31 32l12-15h11L42 32l12 15H43z"/></svg>Klydo</a><span aria-hidden="true">/</span><b>K Music</b></div><nav aria-label="Sections"><a href="#features">Features</a><a href="#questions">Questions</a></nav><a class="lang" href="/k-music" hreflang="tr" lang="tr" aria-label="Türkçeye geç">Türkçe</a></header>
+<main id="main">
+<section class="wrap hero"><h1>A music player that runs on your own PC</h1><div><p class="lead">Search, listen, make playlists and read lyrics. It also opens on your phone over the same Wi-Fi.</p><p class="cta"><a class="btn" href="https://github.com/Nova6301/k-music">Open on GitHub</a></p><p class="small">Free and open source (MIT). Needs Python 3.10 or newer. The interface is in Turkish.</p></div></section>
+<section class="wrap big"><img src="/img/k-music.webp" width="1600" height="1000" alt="K Music home page with sample tracks, in Turkish" fetchpriority="high"></section>
+<section class="wrap feats" id="features"><div><h2>Listening</h2><ul><li>Searches YouTube Music</li><li>Suggests songs from your searches and favorites</li><li>Shows the lyrics of the current song</li></ul></div><div><h2>Organizing</h2><ul><li>Favorites and playlists are kept in your browser</li><li>Keyboard and media key controls</li><li>Fits phone screens</li></ul></div><div><h2>Technical</h2><ul><li>A single Python file</li><li>Built with Flask, ytmusicapi and yt-dlp</li><li>Lyrics come from LRCLIB</li></ul></div></section>
+<section class="wrap ins"><h2>Install</h2><div><pre tabindex="0"><code>git clone https://github.com/Nova6301/k-music.git
+cd k-music
+pip install -r requirements.txt
+python app.py</code></pre><p>Then open <b>http://localhost:5000</b> in your browser. To listen on your phone, use the IP address of your PC on the same Wi-Fi.</p></div></section>
+<section class="wrap faq" id="questions"><h2>Questions</h2><div><details><summary>How do I open it on my phone?</summary><p>While K Music runs on your PC, type the IP address of the PC followed by :5000 in the browser of a phone on the same Wi-Fi.</p></details><details><summary>What should I keep in mind?</summary><p>This is a personal project made for learning. Respect YouTube’s terms and the rights of artists; download only what you are allowed to.</p></details></div></section>
+<section class="wrap others"><h2>Other projects</h2><div class="two"><div><h3><a href="/en/khub">Khub</a></h3><p>Everything your PC needs, in one program</p></div><div><h3><a href="/en/kcord">Kcord</a></h3><p>Text, voice and video chat for friend groups</p></div></div></section>
+</main>
+<footer class="wrap"><p><a href="/en">Projects</a><a href="https://github.com/Nova6301/k-music">Source code</a></p><p class="small">This site has no cookies, trackers or JavaScript.</p></footer>
+</body>
+</html>
