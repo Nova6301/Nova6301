@@ -26,7 +26,7 @@ function head(t, id, title, desc, ld) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${meta}<meta name="theme-color" content="${{ khub: '#0b57c4', kcord: '#26106b', 'k-music': '#8f1238' }[id] || '#103c4d'}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/style.css"><script src="/boot.js"></script><script src="/world.js" defer></script><script src="/app.js" defer></script>
 </head>`;
 }
@@ -38,7 +38,7 @@ const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type
 
 function homePage(t) {
   const h = HOME[t.lang], v = LIVE[t.lang], url = id => t.dir + '/' + id;
-  const ld = [{ '@type': 'WebSite', name: 'Klydo', url: BASE + '/', inLanguage: ['tr', 'en'], publisher: { '@id': person['@id'] } }, person,
+  const ld = [{ '@type': 'WebSite', name: 'Klydo', alternateName: ['Klydo Dev', 'klydo-dev.vercel.app'], url: BASE + '/', inLanguage: ['tr', 'en'], publisher: { '@id': person['@id'] } }, person,
     { '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(t.lang, p.id) })) }];
   const stop = (id, inner, extra = '') => `<section class="stop scene c-${id}" id="${id}" data-now="${id}" data-say="${v.say[id]}">${scene(id, v.say[id])}<div class="hold"><div class="intro">${inner}</div>${extra}</div></section>`;
   /* the round map: the islands stand on a ring, the pointer goes around with the flight */
