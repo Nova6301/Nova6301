@@ -6,6 +6,19 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "klydo-dev.vercel.app"
+        }
+      ],
+      "destination": "https://kovuki.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -44,7 +57,7 @@
         },
         {
           "key": "Access-Control-Allow-Origin",
-          "value": "https://klydo-dev.vercel.app"
+          "value": "https://kovuki.vercel.app"
         }
       ]
     },

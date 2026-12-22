@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://klydo-dev.vercel.app/sitemap.xml
+Sitemap: https://kovuki.vercel.app/sitemap.xml

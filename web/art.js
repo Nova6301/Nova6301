@@ -6,7 +6,8 @@ const ring = x => `<circle cx="${x}" cy="63" r="24" fill="none" stroke="currentC
 const G = {
   K: [100, f('M0 0h27v100H0zM34 50 68 0h32L65 50l35 50H68z')],
   l: [27, f('M0 0h27v100H0z')],
-  y: [84, f('M0 26h30l14 38 13-38h29L52 126H23l6.600-20z')],
+  v: [84, f('M0 26h30l12 36 12-36h30L56 100H28z')],
+  k: [86, f('M0 0h27v100H0zM32 62 56 26h30L61 62l25 38H56z')],
   d: [75, ring(37.5) + f('M48 0h27v100H48z')],
   o: [75, ring(37.5)],
   h: [71, f('M0 0h27v100H0z') + s('M13.500 62a22 22 0 0 1 44 0v38')],
@@ -18,7 +19,7 @@ const G = {
   s: [59, s('M56 35.500H23.500a13.750 13.750 0 0 0 0 27.500H35a13.750 13.750 0 0 1 0 27.500H2', 19.5)],
   i: [27, f('M0 32h27v68H0zM0 0h27v23H0z')],
 };
-const WORDS = { k: 'K', klydo: 'lydo', khub: 'hub', kcord: 'cord', 'k-music': ' Music' };
+const WORDS = { k: 'K', kovuki: 'ovuki', khub: 'hub', kcord: 'cord', 'k-music': ' Music' };
 const wide = {};
 /* one hidden svg on each page holds the shapes, the rest of the page points to them */
 const defs = ids => `<svg class="defs" width="0" height="0" aria-hidden="true"><defs>${['k', ...ids].map(id => {
@@ -27,8 +28,6 @@ const defs = ids => `<svg class="defs" width="0" height="0" aria-hidden="true"><
 }).join('')}</defs></svg>`;
 /* solid letters: the same shape pushed back in small steps, then the face on top */
 const solid = (id, cls) => `<svg class="${cls}" viewBox="0 0 ${wide[id] + 12} 134" width="${wide[id] + 12}" height="134" aria-hidden="true"><g class="side">${Array.from({ length: 20 }, (_, i) => 10 - i / 2).map(i => `<use href="#n-${id}" x="${i}" y="${+(i * .7).toFixed(2)}"/>`).join('')}</g><use href="#n-${id}"/></svg>`;
-/* the leg of the y, drawn once more in front of the hill */
-const tail = () => solid('klydo', 'tail').replace('<g class="side">', '<clipPath id="y1"><path d="M46 97h62v40H46z"/></clipPath><clipPath id="y2"><path d="M46 94h62v43H46z"/></clipPath><g class="side" clip-path="url(#y1)">').replace('</g><use href="#n-klydo"/>', '</g><g clip-path="url(#y2)"><use href="#n-klydo"/></g>');
 const flat = (id, cls = '') => { const W = 106 + wide[id]; return `<svg class="${cls}" viewBox="0 0 ${W} 100" width="${W}" height="100" aria-hidden="true"><use href="#n-k"/><use href="#n-${id}" x="106"/></svg>`; };
 
 const blades = (r, c) => `<g class="spin">${[0, 1, 2, 3, 4, 5, 6].map(i => `<path transform="rotate(${(i * 51.43).toFixed(1)})" d="M0 ${-r * .14}C${r * .3} ${-r * .3} ${r * .44} ${-r * .62} ${r * .18} ${-r * .84}C${-r * .1} ${-r * .74} ${-r * .12} ${-r * .3} 0 ${-r * .14}Z" fill="${c}"/>`).join('')}</g>`;
@@ -49,7 +48,6 @@ const scene = (id, bubble) => `<div class="art" aria-hidden="true"><div class="s
 <div class="word">${solid('k', 'big-k')}${solid(id, 'end')}</div>
 <div class="pal" aria-hidden="true">${bubble ? `<p class="bubble">${bubble}</p>` : ''}${ART.ghost}</div>
 <svg class="hills" viewBox="0 0 1600 600" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 38Q220 8 520 30t560 6 520-22v586H0Z"/><path class="h2" d="M0 190q300-70 640 20t960-60v450H0Z"/></svg>
-${id === 'klydo' ? tail() : ''}
 <svg class="trees" viewBox="0 0 300 170" aria-hidden="true"><path d="M60 0l36 62H80l30 54H10l30-54H24ZM54 116h12v22H54ZM168 34l28 48h-12l24 42h-80l24-42h-12ZM163 124h10v18h-10ZM248 60l22 38h-10l19 34h-62l19-34h-10ZM244 132h8v16h-8Z"/></svg></div>`;
 
 /* A software box. tag 'a' on the shelves, 'div' for the big one that can be turned by hand */

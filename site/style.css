@@ -1,9 +1,9 @@
 /* One world for every page: the colours below paint the sky, the hills and the letters. They belong to the drawn landscape and to the sections below it. */
-[data-now=klydo]{--s1:#0f3b4c;--s2:#2f7f86;--s3:#f6b67c;--m1:#d0806e;--m2:#a55f63;--g1:#1f5f58;--g2:#123f44;--sn:#ffe9cf;--su:#ffe2a6;--si:#d98f5c}
+[data-now=kovuki]{--s1:#0f3b4c;--s2:#2f7f86;--s3:#f6b67c;--m1:#d0806e;--m2:#a55f63;--g1:#1f5f58;--g2:#123f44;--sn:#ffe9cf;--su:#ffe2a6;--si:#d98f5c}
 [data-now=khub]{--s1:#0a49ab;--s2:#1f86ec;--s3:#b5e6ff;--m1:#4b9ff0;--m2:#2a78d6;--g1:#0b4da6;--g2:#07357a;--sn:#f2faff;--su:#f4fbff;--si:#8cc4f7}
 [data-now=kcord]{--s1:#1c0b54;--s2:#6236e6;--s3:#e0a6ff;--m1:#7a4df0;--m2:#5a31cc;--g1:#3a1a9c;--g2:#260f6e;--sn:#efe4ff;--su:#efe6ff;--si:#a88bff}
 [data-now=k-music]{--s1:#7d0f35;--s2:#f0365a;--s3:#ffc27a;--m1:#d62a55;--m2:#a81a45;--g1:#7a1038;--g2:#520a27;--sn:#d62a55;--su:#ffd98f;--si:#ff9d87}
-.c-klydo{--c:#ffc53d;--c2:#e0a11d;--on:#17131f}
+.c-kovuki{--c:#ffc53d;--c2:#e0a11d;--on:#17131f}
 .c-khub{--c:#0d6fe0;--c2:#0a55b0;--on:#fff}
 .c-kcord{--c:#6a3ff2;--c2:#4f2ac4;--on:#fff}
 .c-k-music{--c:#d6284c;--c2:#b01a3b;--on:#fff}
@@ -57,7 +57,7 @@ p{text-wrap:pretty}
 .go{display:inline-block;background:#fff;color:var(--ink);font-weight:750;padding:13px 24px;border-radius:11px;text-decoration:none;transition:background-color .15s}.go:hover{background:#ffc53d}
 
 .hold{display:contents}.map,.pick{display:none}.intro h1{font-size:clamp(1.3rem,2.1vw,1.95rem);line-height:1.3;font-weight:700;letter-spacing:-.015em}.intro h1.big{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.1;letter-spacing:-.025em;font-weight:800}
-html:not(.gl) #klydo .intro{margin-top:calc(var(--u)*17)}.last:not(.gl *){background:#123f44;color:#fff;padding:clamp(56px,9vw,120px) var(--pad)}.last .intro p+p{margin-top:10px}
+html:not(.gl) #kovuki .intro{margin-top:calc(var(--u)*17)}.last:not(.gl *){background:#123f44;color:#fff;padding:clamp(56px,9vw,120px) var(--pad)}.last .intro p+p{margin-top:10px}
 
 /* the 3D world: the picture stays behind, the page only scrolls the flight. --o: how much of a text shows */
 .gl .art{display:none}
@@ -67,14 +67,14 @@ html:not(.gl) #klydo .intro{margin-top:calc(var(--u)*17)}.last:not(.gl *){backgr
 .gl .stop{display:block;position:relative;height:170svh;min-height:0;padding:0;background:none;overflow:visible;isolation:auto}.gl .last{height:100svh}
 .gl .hold{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px clamp(28px,5vw,80px);padding:0 var(--pad) clamp(30px,6svh,64px);opacity:var(--o,1)}
 .gl .home .top{position:fixed}.gl .hero .turn{background:#17131f73;color:#fff;padding:5px 15px;border-radius:99px;text-decoration:none}.gl .off{pointer-events:none}.gl .hold .intro,.gl .hero .intro{align-self:end;padding-bottom:0}
-.gl .hold::before,.gl .hero::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:85svh;background:radial-gradient(95% 100% at 0 100%,var(--g2) 18%,transparent 72%);opacity:.88;pointer-events:none}.gl [data-now=klydo],.gl .hero[data-world=klydo]{--g2:#3a2050}
+.gl .hold::before,.gl .hero::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:85svh;background:radial-gradient(95% 100% at 0 100%,var(--g2) 18%,transparent 72%);opacity:.88;pointer-events:none}.gl [data-now=kovuki],.gl .hero[data-world=kovuki]{--g2:#3a2050}
 .gl .hero{padding-top:0;grid-template-rows:1fr;padding-bottom:clamp(30px,6svh,64px)}.gl .hero #gl{position:absolute;height:100%}
 .gl .page .hero .shelf{--w:min(215px,15vw,25svh)}.gl .hero .shelf,.gl .hold .shelf{padding-bottom:0}.gl .top{background:linear-gradient(#17131f61,transparent);padding-bottom:34px}.gl .hero .shelf::before,.gl .hero .shelf::after,.gl .hold .shelf::before,.gl .hold .shelf::after{display:none}
 .gl .hold .shelf{--w:min(168px,10vw,19svh);margin-right:150px}.gl .pick{display:block;width:max-content;max-width:100%;margin:0 auto 18px;text-align:center;font-weight:650;background:#17131f73;padding:5px 15px;border-radius:99px}
 .gl .map{display:block;position:fixed;z-index:4;right:var(--pad);bottom:clamp(30px,6svh,64px);width:112px;height:112px;border-radius:50%;border:2px dashed #ffffffa6;background:radial-gradient(#17131f73 68%,transparent 71%);background-origin:border-box;box-shadow:0 0 0 22px #17131f73}
 .map a{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;display:grid;place-items:center;border-radius:50%}.map a::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);border:3px solid #fff;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.map a:hover::before{transform:scale(1.35)}
 .map span{position:absolute;right:100%;white-space:nowrap;background:#fff;color:var(--ink);font-weight:650;font-size:.95rem;padding:4px 11px;border-radius:9px;opacity:0;pointer-events:none;transition:opacity .15s}.map a:hover span,.map a:focus-visible span{opacity:1}
-.map .m-klydo{transform:translateY(-55px);--c:#ffc53d}.map .m-khub{transform:translateX(55px);--c:#0d6fe0}.map .m-kcord{transform:translateY(55px);--c:#6a3ff2}.map .m-k-music{transform:translateX(-55px);--c:#d6284c}.map .m-who{--c:#17131f}
+.map .m-kovuki{transform:translateY(-55px);--c:#ffc53d}.map .m-khub{transform:translateX(55px);--c:#0d6fe0}.map .m-kcord{transform:translateY(55px);--c:#6a3ff2}.map .m-k-music{transform:translateX(-55px);--c:#d6284c}.map .m-who{--c:#17131f}
 .map i{position:absolute;inset:-14px;transform:rotate(calc(var(--p,0)*90deg))}.map i::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-8px;border:8px solid transparent;border-top:12px solid #fff;border-bottom:0}
 .say{position:absolute;z-index:1;left:0;top:0;width:max-content;max-width:210px;background:#fff;color:var(--ink);font-size:16px;line-height:1.3;font-weight:650;padding:10px 15px;border-radius:16px 16px 16px 4px;pointer-events:none}.say.left{border-radius:16px 16px 4px 16px}.home .say{position:fixed}
 

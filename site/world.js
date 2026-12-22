@@ -78,6 +78,8 @@
     K: [100, (r, l, b) => { r(0, 0, 27, 100); b([[68, 0], [34, 50], [68, 100]], [[100, 0], [65, 50], [100, 100]]); }],
     l: [27, r => r(0, 0, 27, 100)], i: [27, r => { r(0, 32, 27, 68); r(0, 0, 27, 23); }],
     y: [84, (r, l, b) => { b([[0, 26], [29.8, 106]], [[30, 26], [44, 64]]); b([[57, 26], [23, 126]], [[86, 26], [52, 126]]); }],
+    v: [84, (r, l, b) => { b([[0, 26], [28, 100]], [[30, 26], [42, 62]]); b([[54, 26], [28, 100]], [[84, 26], [56, 100]]); }],
+    k: [86, (r, l, b) => { r(0, 0, 27, 100); b([[56, 26], [32, 62], [56, 100]], [[86, 26], [61, 62], [86, 100]]); }],
     d: [75, (r, l, b, o) => { o(37.5); r(48, 0, 27, 100); }], o: [75, (r, l, b, o) => o(37.5)], b: [75, (r, l, b, o) => { r(0, 0, 27, 100); o(37.5); }],
     h: [71, (r, l) => { r(0, 0, 27, 100); l([...arc(35.5, 62, 22, PI, TAU), [57.5, 100]]); }], u: [71, (r, l) => { l([[13.5, 26], ...arc(35.5, 64, 22, PI, 0)]); r(44, 26, 27, 74); }],
     c: [63, (r, l) => l(arc(37.5, 63, 24, -.735, .735 - TAU, 34))], r: [50, (r, l) => { r(0, 26, 27, 74); l([...arc(42.5, 68, 28.5, PI, PI * 1.5, 14), [50, 39.5]]); }],
@@ -115,18 +117,18 @@
   /* ---------- the four worlds ---------- */
   const plain = (z, a = 3.2, c = 8) => smooth(a, c, abs(z));
   const FACTS = {
-    klydo: { text: 'Klydo', face: '#ffffff', side: '#e8834a', ghost: [23.4, 0, 2.4, 1.5, -.25] },
+    kovuki: { text: 'Kovuki', face: '#ffffff', side: '#e8834a', ghost: [27.6, 0, 2.4, 1.5, -.25] },
     khub: { text: 'Khub', face: '#ffffff', side: '#4aa3ff', ghost: [21.8, 0, 6.2, 1.35, -.35] },
     kcord: { text: 'Kcord', face: '#ffffff', side: '#a37bff', glow: .34, ghost: [25.4, 0, -4, 5, -.28] },
     music: { text: 'K Music', face: '#ffffff', side: '#ffb53d', ghost: [-4, 3.1, 13.6, 1.2, 0], dance: true },
   };
   const WORLDS = {
-    klydo(add, dyn) {
+    kovuki(add, dyn) {
       const o = { rx: 32, rz: 21, depth: 30, seed: 3, free: 24, dirt: '#a5623f', rock: '#8a5a58', deep: '#3b4660', h: (x, z) => plain(z) * (.9 * noise(x * .15, z * .15 + 5) + .5) + smooth(-6, -15, z) * (2.2 + 2 * noise(x * .1, 9)) - 2.9 * (1 - smooth(1.6, 5.2, Math.hypot((x + 2.6) * .8, z - 1.6))), top: (x, z, y, r) => shade(blend('#2fa07f', '#8fc85a', clamp(.35 + .6 * noise(x * .12, z * .12) + y * .07)), .9 + r() * .18) };
       add(b => {
         const r = rng(8); island(b, o); peak(b, 20, -12, 9.5, 19, '#c0705f', '#fff0dd', r); peak(b, 11, -15, 6.5, 12, '#a85d5a', '#ffe6cf', r); peak(b, -22, -11, 7, 13, '#b56a5c', '#fff0dd', r);
-        scatter(r, 74, o, [[-4, 13, 6.5], [18, 9, 5.5], [20, -12, 8.5], [11, -15, 6], [-22, -11, 6], [23.5, 2, 3], [-23, 5, 3]], (x, y, z) => r() < .74 ? pine(b, x, y, z, mix(1, 1.75, r()) * (z > 3 && x > -26 ? .62 : 1), r() < .5 ? '#1f7a66' : '#2b8f6a', r) : tree(b, x, y, z, mix(.9, 1.4, r()), ['#ff9d5c', '#ffc53d', '#f0785a'][floor(r() * 3)], r)); scatter(r, 26, o, [[-4, 13, 5]], (x, y, z) => rock(b, x, y, z, mix(.4, 1, r()), '#b08b80', r));
-        house(b, 18, o.h(18, 8.5), 8.5, 1.35, -.45, '#fff0dc', '#d8543f', r); house(b, 12.6, o.h(12.6, 11), 11, .95, .2, '#ffe2bd', '#3f8f8a', r);
+        scatter(r, 74, o, [[-4, 13, 6.5], [18, 8, 5.5], [15, 13.5, 5], [20, -12, 8.5], [11, -15, 6], [-22, -11, 6], [23.5, 5, 3.5], [27.6, 2.4, 3], [-23, 5, 3]], (x, y, z) => r() < .74 ? pine(b, x, y, z, mix(1, 1.75, r()) * (z > 3 && x > -26 ? .62 : 1), r() < .5 ? '#1f7a66' : '#2b8f6a', r) : tree(b, x, y, z, mix(.9, 1.4, r()), ['#ff9d5c', '#ffc53d', '#f0785a'][floor(r() * 3)], r)); scatter(r, 26, o, [[-4, 13, 5]], (x, y, z) => rock(b, x, y, z, mix(.4, 1, r()), '#b08b80', r));
+        house(b, 17.5, o.h(17.5, 13), 13, 1.1, -.45, '#fff0dc', '#d8543f', r); house(b, 11.6, o.h(11.6, 14.6), 14.6, .85, .2, '#ffe2bd', '#3f8f8a', r);
         /* pond and waterfall */
         b.cyl(-4, .32, 12.5, 5.2, 5.2, .22, 24, '#5fd0e6', { k: 2 }); for (let i = 0; i < 13; i++) { const a = i / 13 * TAU; if (sin(a) < .7) rock(b, -4 + cos(a) * 5.4, .1, 12.5 + sin(a) * 5.2, .75, '#c09a8c', r); }
         const f = [[17.4, .5], [20.4, .45], [21.6, -.6], [22.2, -4], [22.6, -12], [22.8, -24], [22.9, -38]]; for (let i = 0; i < f.length - 1; i++) { const w = [2.1 + i * .16, 2.1 + (i + 1) * .16]; b.quad([-4 - w[0], f[i][1], f[i][0]], [-4 + w[0], f[i][1], f[i][0]], [-4 + w[1], f[i + 1][1], f[i + 1][0]], [-4 - w[1], f[i + 1][1], f[i + 1][0]], '#8fe6f5', [0, .3, 1], { k: 2, g: .25 }); }
@@ -206,7 +208,7 @@
 
   /* ---------- light and colour of each stop ---------- */
   const LOOK = {
-    klydo: { s: ['#123f78', '#3aa0b4', '#ffcb8a', '#d9718a'], key: ['#ffe2bb', 2.7], up: ['#86c6d8', 1.05], down: ['#a8606e', .95], sun: ['#ffe2a6', .5], star: .5, dot: ['#ffe9a8', .8] },
+    kovuki: { s: ['#123f78', '#3aa0b4', '#ffcb8a', '#d9718a'], key: ['#ffe2bb', 2.7], up: ['#86c6d8', 1.05], down: ['#a8606e', .95], sun: ['#ffe2a6', .5], star: .5, dot: ['#ffe9a8', .8] },
     khub: { s: ['#0a43a6', '#1f86ec', '#c6eeff', '#2f7fe0'], key: ['#ffffff', 2.3], up: ['#8cc4ff', 1.15], down: ['#0b3c8c', .9], sun: ['#e9f8ff', .45], star: .15, dot: ['#8ff2ff', 1] },
     kcord: { s: ['#170a4a', '#5a2fe0', '#ff9fe0', '#5a2bd0'], key: ['#efe6ff', 2.3], up: ['#8f6bff', 1.1], down: ['#3a1a9c', .9], sun: ['#d9c6ff', .5], star: 1, dot: ['#ffd98a', 1.2] },
     music: { s: ['#6f0c33', '#ee3560', '#ffcf86', '#d02c5c'], key: ['#ffe0bd', 2.3], up: ['#ff9aa0', .95], down: ['#7a1038', .9], sun: ['#ffc27a', .4], star: .25, dot: ['#ffd36b', 1.2] },
@@ -247,7 +249,7 @@ o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
   } catch (e) { console.warn(e); return flat(); }
 
   /* ---------- put the archipelago together: the islands stand on a ring and look outwards ---------- */
-  const RING = 74, only = host.dataset.world, NAMES = ['klydo', 'khub', 'kcord', 'music'], ORDER = only === 'home' ? NAMES : [only];
+  const RING = 74, only = host.dataset.world, NAMES = ['kovuki', 'khub', 'kcord', 'music'], ORDER = only === 'home' ? NAMES : [only];
   const isles = ORDER.map((id, i) => { const f = FACTS[id]; let wide = -6; for (const c of f.text) wide += c === ' ' ? 20 : GLYPH[c][0] + 6; return { ...f, id, a: i * PI / 2, y: [0, -7, 3, -4][i], st: [], dy: [], letters: [], half: wide / 20, up: 1 }; });
   /* the island the visitor looks at comes first, the others rise out of the clouds while the picture already moves */
   const raise = (i, first) => { const s = isles[i]; WORLDS[s.id](f => s.st.push(build(f)), (mesh, f) => s.dy.push({ mesh, f })); s.letters = word(s.text, s.face, s.side, s.glow); s.letters.forEach((l, k) => { l.wait = first ? .3 + k * .1 : 0; l.y = first ? 27 : 0; }); s.up = first ? 0 : 1; };
@@ -322,7 +324,7 @@ o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
     u = dots.u; gl.useProgram(dots.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniformMatrix4fv(u.V, false, c.V); gl.uniform1f(u.t, time); gl.uniform1f(u.px, canvas.height * .62 * c.k / 2); gl.uniform3fv(u.c, v3(24)); gl.bindVertexArray(sparks.vao); for (const s of isles) { if (s.up > .5) continue; gl.uniformMatrix4fv(u.M, false, s.base); gl.drawArrays(gl.POINTS, 0, sparks.n); } gl.depthMask(true); gl.bindVertexArray(null);
     /* the ghost talks */
     { const text = says[near] || ''; if (text && text !== told) { say.textContent = told = text; since = 0; } if (time > 1.4 && abs(p - near) < .08) since += dt; const on = text ? (1 - smooth(.06, .2, abs(p - near))) * smooth(0, .3, since) * (1 - smooth(6.5, 7, since)) : 0; say.style.opacity = on.toFixed(2);
-      if (on) { const { at, k } = buddyAt, tight = W < 700, low = !tight && isles[near] && isles[near].dance, q = project([at[0], at[1] + k * (low ? 1.3 : 3.5), at[2]]), x = (q[0] * .5 + .5) * W + (low ? k * 1.75 / q[2] * c.k * H / 2 + 20 : 0), top = isles[near] && tight ? (.5 - project([isles[near].base[12], isles[near].base[13] + 12, isles[near].base[14]])[1] * .5) * H : H, y = max(104, min(top, (.5 - q[1] * .5) * H)), left = last && near === last || x + say.offsetWidth > W - 12; say.classList.toggle('left', left); say.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${left ? '-90%' : low ? '0%' : '-10%'},${low ? -50 : -100}%)`; } }
+      if (on) { const { at, k } = buddyAt, tight = W < 700, low = !tight && isles[near] && isles[near].dance, q = project([at[0], at[1] + k * (low ? 1.3 : 3.5), at[2]]), x = (q[0] * .5 + .5) * W + (low ? k * 1.75 / q[2] * c.k * H / 2 + 20 : 0), top = isles[near] && tight ? (.5 - project([isles[near].base[12], isles[near].base[13] + 12, isles[near].base[14]])[1] * .5) * H : H, y = max(104, min(top, (.5 - q[1] * .5) * H)), w = say.offsetWidth, slide = low ? 0 : last && near === last ? .9 : clamp((x + w - W + 12) / w, .1, .9), left = slide > .5; say.classList.toggle('left', left); say.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${(-slide * 100).toFixed(1)}%,${low ? -50 : -100}%)`; } }
     host.style.setProperty('--p', p.toFixed(3));
     if (!root.classList.contains('ready')) { root.classList.add('ready'); performance.mark('world'); }
   };

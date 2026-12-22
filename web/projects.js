@@ -2,12 +2,12 @@
 const GH = 'https://github.com/Nova6301';
 
 exports.HOME = {
-  tr: { title: 'Klydo: ücretsiz programlar ve uygulamalar', desc: 'Klydo’nun projeleri: Windows bakım programı Khub, sesli ve görüntülü sohbet uygulaması Kcord ve kendi bilgisayarında çalışan müzik çalar K Music.',
-    h1: 'Yaptığım programlar ve uygulamalar', lead: 'Ben Klydo. Windows programları, web uygulamaları ve arkadaş grupları için sohbet uygulaması yapıyorum. Hepsi burada.',
+  tr: { title: 'Kovuki: ücretsiz programlar ve uygulamalar', desc: 'Kovuki’nin projeleri: Windows bakım programı Khub, sesli ve görüntülü sohbet uygulaması Kcord ve kendi bilgisayarında çalışan müzik çalar K Music.',
+    h1: 'Yaptığım programlar ve uygulamalar', lead: 'Ben Kovuki. Windows programları, web uygulamaları ve arkadaş grupları için sohbet uygulaması yapıyorum. Hepsi burada.',
     more: 'Ayrıntılar', aboutT: 'Hakkımda', about: ['Web sitelerinden Rust ve C# ile yazılmış masaüstü programlarına kadar işin her tarafıyla uğraşıyorum.', 'Yeni projeleri ve güncellemeleri <a href="' + GH + '">GitHub</a> sayfamda paylaşıyorum. Bir hata bulursan ya da fikrin varsa projenin GitHub sayfasından yazabilirsin.'],
     projects: 'Projeler', aboutNav: 'Hakkımda', foot: 'Bu sitede çerez ve izleyici yok, dışarıdan kod yüklenmez.', others: 'Diğer projeler' },
-  en: { title: 'Klydo: free programs and apps', desc: 'Projects by Klydo: Khub, a Windows care tool, Kcord, a voice and video chat app, and K Music, a music player that runs on your own PC.',
-    h1: 'Programs and apps I make', lead: 'I am Klydo. I make Windows programs, web apps and a chat app for friend groups. You can find them all here.',
+  en: { title: 'Kovuki: free programs and apps', desc: 'Projects by Kovuki: Khub, a Windows care tool, Kcord, a voice and video chat app, and K Music, a music player that runs on your own PC.',
+    h1: 'Programs and apps I make', lead: 'I am Kovuki. I make Windows programs, web apps and a chat app for friend groups. You can find them all here.',
     more: 'Details', aboutT: 'About me', about: ['I work on every part of a project, from websites to desktop programs written in Rust and C#.', 'New projects and updates are on my <a href="' + GH + '">GitHub</a> page. Found a bug or have an idea? Write on the GitHub page of the project.'],
     projects: 'Projects', aboutNav: 'About', foot: 'This site has no cookies or trackers and loads no outside code.', others: 'Other projects' },
 };
