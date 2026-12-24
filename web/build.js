@@ -126,4 +126,6 @@ put('vercel.json', JSON.stringify({ $schema: 'https://openapi.vercel.sh/vercel.j
   headers: [{ source: '/(.*)', headers: [['Content-Security-Policy', csp], ['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'], ['Cross-Origin-Opener-Policy', 'same-origin'], ['Cross-Origin-Resource-Policy', 'same-site'], ['Access-Control-Allow-Origin', BASE]].map(h => ({ key: h[0], value: h[1] })) },
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }] }, null, 2) + '\n');
 for (const f of ['style.css', 'boot.js', 'world.js', 'app.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
+/* the one address that does something on the server: suggestions from Khub */
+fs.mkdirSync(path.join(OUT, 'api'), { recursive: true }); fs.copyFileSync(path.join(__dirname, 'feedback.js'), path.join(OUT, 'api', 'feedback.js'));
 console.log('site written');
