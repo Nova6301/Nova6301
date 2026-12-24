@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), { HOME, PROJECTS } = require('./projects.js'), { tr, en, GH, DL } = require('./khub.js'), { LIVE } = require('./home.js'), { word } = require('./type.js');
 const OUT = path.join(__dirname, '..', 'site'), BASE = 'https://klydo-hub.vercel.app', ME = 'https://github.com/Nova6301';
 const MARK = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#ffc53d"/><path fill="#17131f" d="M19 17h9v30h-9zM31 32l12-15h11L42 32l12 15H43z"/></svg>';
-const THEMES = ['classic', 'classiclight', 'win', 'light', 'amber', 'green'];
+const THEMES = ['win', 'light', 'classic', 'classiclight', 'amber', 'green'];
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), strip = s => s.replace(/<[^>]+>/g, '');
 const clean = s => s || '/', abs = (l, id) => BASE + clean((l === 'en' ? '/en' : '') + (id ? '/' + id : ''));
 const lazy = 'loading="lazy" decoding="async"', img = (l, n, alt, o) => `<img src="/img/${l}/${n}.webp" width="1600" height="1136" alt="${esc(alt)}" ${o || lazy}>`;
@@ -99,7 +99,7 @@ ${faq(t, x.notes, n[1])}`, end(t, p, own ? [] : [[x.repoName, p.repo]], HOME[t.l
 }
 function khubPage(t, p) {
   const id = t.nav.map(n => n[0]);
-  const ld = [person, { '@type': 'SoftwareApplication', name: 'Khub', url: abs(t.lang, 'khub'), description: t.desc, author: { '@id': person['@id'] }, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11', downloadUrl: DL + 'Khub-Setup.exe', softwareHelp: GH, license: GH + '/blob/main/LICENSE', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: t.lang === 'tr' ? 'TRY' : 'USD' }, image: BASE + '/og/khub-' + t.lang + '.png', screenshot: BASE + '/img/' + t.lang + '/theme-classic.webp', featureList: t.groups.map(g => g[1].map(x => x[0]).join(', ')).join(', ') }, crumb(t, p), faqLd(t.faq)];
+  const ld = [person, { '@type': 'SoftwareApplication', name: 'Khub', url: abs(t.lang, 'khub'), description: t.desc, author: { '@id': person['@id'] }, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11', downloadUrl: DL + 'Khub-Setup.exe', softwareHelp: GH, license: GH + '/blob/main/LICENSE', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: t.lang === 'tr' ? 'TRY' : 'USD' }, image: BASE + '/og/khub-' + t.lang + '.png', screenshot: BASE + '/img/' + t.lang + '/theme-win.webp', featureList: t.groups.map(g => g[1].map(x => x[0]).join(', ')).join(', ') }, crumb(t, p), faqLd(t.faq)];
   return page(t, p, head(t, 'khub', t.title, t.desc, ld),
     hero(t, p, t.lead, `<a class="go" href="${DL}Khub-Setup.exe">${t.get}</a><a class="more" href="${DL}Khub.exe">${t.portable}</a>`, t.getSub),
     `<section class="themes"><div class="wrap"><fieldset><legend>${t.lang === 'tr' ? 'Altı teması var, birini seç' : 'It has six themes, pick one'}</legend>${THEMES.map((k, i) => `<label class="sw sw-${k}"><input type="radio" name="theme" id="t-${k}" autocomplete="off"${i ? '' : ' checked'}><i aria-hidden="true"></i>${t.themes[i]}</label>`).join('')}</fieldset>
