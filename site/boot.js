@@ -1,2 +1,2 @@
-// Runs before the first picture: 3D world when the browser can draw it, otherwise the drawn landscape stays.
-if ('WebGL2RenderingContext' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) document.documentElement.classList.add('gl');
+// Runs before the first picture: movement only when the visitor has not asked for less of it.
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('mv');

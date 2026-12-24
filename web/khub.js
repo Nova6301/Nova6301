@@ -6,10 +6,9 @@ const tr = {
   title: 'Khub: Windows için ücretsiz sürücü güncelleme, sıcaklık ve temizlik programı',
   desc: 'Khub sürücülerini günceller, işlemci ve ekran kartı sıcaklığını gösterir, gereksiz dosyaları temizler, donanımını test eder. Ücretsiz, Türkçe ve açık kaynak.',
   nav: [['ozellikler', 'Özellikler'], ['guvenlik', 'Güvenlik'], ['kurulum', 'Kurulum'], ['sorular', 'Sorular']],
-  h1: 'Bilgisayarının bütün bakımı tek programda',
   lead: 'Khub sürücülerini günceller, sıcaklıkları gösterir, gereksiz dosyaları temizler ve donanımını test eder. Ücretsiz, reklamsız ve Türkçe.',
   get: 'Khub’ı indir', getSub: 'Windows 10 ve 11 (64 bit), yaklaşık 5 MB', portable: 'Kurulumsuz sürümü indir',
-  pick: 'Bir tema seç, site de değişsin', themes: ['Klasik mor', 'Klasik açık', 'Windows koyu', 'Windows açık', 'Amber', 'Yeşil açık'], shotAlt: 'Khub genel bakış sayfası, tema: ',
+  themes: ['Klasik mor', 'Klasik açık', 'Windows koyu', 'Windows açık', 'Amber', 'Yeşil açık'], shotAlt: 'Khub genel bakış sayfası, tema: ',
   stories: [
     ['drivers', 'Sürücü güncelleme', 'Eski sürücüleri bulur, tek tuşla günceller', ['Khub her aygıtı Microsoft’un sürücü kataloğunda arar. Windows Update’in kendiliğinden sunmadığı yeni sürümleri de bulur.', 'Ekran kartı sürücüsünü AMD, NVIDIA ya da Intel’in kendi sitesinden kontrol eder. İmzası tutmayan dosyayı siler, çalıştırmaz.'], 'Khub sürücüler sayfası: eski sürücüler, kurulu ve yeni sürüm tarihleri'],
     ['fan-control', 'Sıcaklık ve fan', 'Ekran kartın ısınınca fanı sen yönet', ['İşlemci, ekran kartı, hotspot ve VRAM sıcaklığını canlı gösterir. 90 günlük geçmişi tutar, aynı yükte daha çok ısınmaya başlarsa haber verir.', 'Sessiz, dengeli, performans ya da sabit fan hızı seçersin. Hangi modda olursan ol, kart 85 °C’ye gelince fan tam hıza çıkar.'], 'Khub fan kontrolü sayfası: fan eğrisi ve ekran kartı sıcaklığı'],
@@ -40,7 +39,7 @@ const tr = {
     ['Hangi Windows sürümleri destekleniyor?', '64 bit Windows 10 ve Windows 11. Khub Windows 11 üzerinde geliştiriliyor.'],
     ['Khub nasıl güncellenir?', 'Yeni sürüm çıkınca Khub haber verir. Sol alttaki “Güncellemeleri denetle” düğmesine basman yeterli.'],
   ],
-  endT: 'Dene, beğenmezsen kaldır', foot: [['Kaynak kodu', GH], ['Sürüm notları', GH + '/releases'], ['Sorun bildir', GH + '/issues'], ['Lisans (MIT)', GH + '/blob/main/LICENSE']], footP: 'Khub bağımsız bir projedir. Windows, AMD, NVIDIA ve Intel adları sahiplerine aittir.',
+  foot: [['Kaynak kodu', GH], ['Sürüm notları', GH + '/releases'], ['Sorun bildir', GH + '/issues'], ['Lisans (MIT)', GH + '/blob/main/LICENSE']], footP: 'Khub bağımsız bir projedir. Windows, AMD, NVIDIA ve Intel adları sahiplerine aittir.',
   nfT: 'Bu sayfa yok', nfP: 'Adres değişmiş ya da yanlış yazılmış olabilir.', nfB: 'Ana sayfaya dön', skip: 'İçeriğe geç',
 };
 const en = {
@@ -48,10 +47,9 @@ const en = {
   title: 'Khub: free driver updater, temperature monitor and cleaner for Windows',
   desc: 'Khub updates your drivers, shows CPU and GPU temperatures, removes files you do not need and tests your hardware. Free, no ads, open source.',
   nav: [['features', 'Features'], ['security', 'Security'], ['install', 'Install'], ['questions', 'Questions']],
-  h1: 'Everything your PC needs, in one program',
   lead: 'Khub updates your drivers, shows temperatures, removes files you do not need and tests your hardware. Free, no ads, open source.',
   get: 'Download Khub', getSub: 'Windows 10 and 11 (64-bit), about 5 MB', portable: 'Download without installer',
-  pick: 'Pick a theme and the site changes too', themes: ['Classic purple', 'Classic light', 'Windows dark', 'Windows light', 'Amber', 'Green light'], shotAlt: 'Khub overview page, theme: ',
+  themes: ['Classic purple', 'Classic light', 'Windows dark', 'Windows light', 'Amber', 'Green light'], shotAlt: 'Khub overview page, theme: ',
   stories: [
     ['drivers', 'Driver updates', 'Finds old drivers and updates them in one click', ['Khub looks up every device in Microsoft’s driver catalog. It also finds newer versions that Windows Update does not offer by itself.', 'The graphics driver is checked on AMD’s, NVIDIA’s or Intel’s own site. A file with a wrong signature is deleted and never run.'], 'Khub drivers page with outdated drivers, installed and available dates'],
     ['fan-control', 'Temperature and fan', 'Take over the fan when your graphics card gets hot', ['See CPU, graphics card, hot spot and video memory temperatures live. Khub keeps 90 days of history and tells you when the PC runs hotter at the same load.', 'Choose quiet, balanced, performance or a fixed fan speed. In every mode the fan goes to full speed at 85 °C.'], 'Khub fan control page with a fan curve and the graphics card temperature'],
@@ -82,7 +80,7 @@ const en = {
     ['Which Windows versions are supported?', '64-bit Windows 10 and Windows 11. Khub is developed on Windows 11.'],
     ['How do I update Khub?', 'Khub tells you when a new version is out. Click “Check for updates” at the bottom left.'],
   ],
-  endT: 'Try it, remove it if you do not like it', foot: [['Source code', GH], ['Release notes', GH + '/releases'], ['Report a problem', GH + '/issues'], ['License (MIT)', GH + '/blob/main/LICENSE']], footP: 'Khub is an independent project. Windows, AMD, NVIDIA and Intel are names of their owners.',
+  foot: [['Source code', GH], ['Release notes', GH + '/releases'], ['Report a problem', GH + '/issues'], ['License (MIT)', GH + '/blob/main/LICENSE']], footP: 'Khub is an independent project. Windows, AMD, NVIDIA and Intel are names of their owners.',
   nfT: 'This page does not exist', nfP: 'The address may have changed or been mistyped.', nfB: 'Back to the start', skip: 'Skip to content',
 };
 
