@@ -25,7 +25,7 @@ function head(t, id, title, desc, ld) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${meta}<meta name="theme-color" content="${{ khub: '#0b57c4', kcord: '#26106b', 'k-music': '#8f1238' }[id] || '#103c4d'}">
+${meta}<meta name="theme-color" content="${{ khub: '#0b57c4', kadraj: '#07584c', kcord: '#26106b', 'k-music': '#8f1238' }[id] || '#103c4d'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/style.css"><script src="/boot.js"></script><script src="/world.js" defer></script><script src="/app.js" defer></script>
 </head>`;
@@ -64,7 +64,7 @@ ${scene(p.id)}
 <div class="shelf"><button type="button" class="turn" hidden>${t.lang === 'tr' ? 'Kutuyu çevir' : 'Turn the box'}</button><div class="boxes">${box(p, t.lang, 'large', '', t.lang === 'tr' ? 'Kutunun içinden çıkanlar' : 'What is in the box')}</div></div>
 </div>`;
 const faq = (t, list, id) => `<section class="band wrap split" id="${id}"><h2>${t.faqT}</h2><div>${list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
-const end = (t, p, links, note) => `<section class="rest"><div class="wrap"><h2>${t.lang === 'tr' ? 'Rafta başka ne var?' : 'What else is on the shelf?'}</h2></div><div class="shelf"><div class="boxes">${PROJECTS.filter(x => x !== p).map((x, i) => box(x, t.lang, i ? 'r3' : 'r1', t.dir + '/' + x.id)).join('')}</div></div></section>
+const end = (t, p, links, note) => `<section class="rest"><div class="wrap"><h2>${t.lang === 'tr' ? 'Rafta başka ne var?' : 'What else is on the shelf?'}</h2></div><div class="shelf"><div class="boxes">${PROJECTS.filter(x => x !== p).map((x, i) => box(x, t.lang, 'r' + (i + 1 + (i > 1)), t.dir + '/' + x.id)).join('')}</div></div></section>
 <footer class="wrap"><p><a href="${clean(t.dir)}">Kovuki</a>${links.map(f => `<a href="${f[1]}">${f[0]}</a>`).join('')}</p><p class="small">${note}</p></footer>`;
 const page = (t, p, headHtml, top, body, tail) => headHtml + `
 <body class="c-${p.id} page" data-now="${p.id}">
@@ -79,17 +79,19 @@ ${tail}
 </html>
 `;
 
+/* programs that are downloaded from this site: site/download/<file> */
+const sum = p => require('crypto').createHash('sha256').update(fs.readFileSync(path.join(OUT, p.href))).digest('hex');
 function projectPage(t, p) {
-  const x = p[t.lang], n = t.lang === 'tr' ? ['ozellikler', 'sorular'] : ['features', 'questions'];
+  const own = p.href.startsWith('/'), x = own ? { ...p[t.lang], notes: p[t.lang].notes.map(n => [n[0], n[1].replace('%SUM%', () => sum(p))]) } : p[t.lang], n = t.lang === 'tr' ? ['ozellikler', 'sorular'] : ['features', 'questions'];
   const app = { '@type': p.type, name: p.name, url: abs(t.lang, p.id), description: x.desc, image: BASE + '/img/' + p.pic[t.lang] + '.webp', author: { '@id': person['@id'] } };
   if (p.type === 'SoftwareSourceCode') Object.assign(app, { codeRepository: p.repo, programmingLanguage: 'Python', license: p.repo + '/blob/main/LICENSE' });
-  else Object.assign(app, { applicationCategory: p.cat, operatingSystem: p.os, sameAs: p.href, offers: { '@type': 'Offer', price: '0', priceCurrency: t.lang === 'tr' ? 'TRY' : 'USD' } });
+  else Object.assign(app, { applicationCategory: p.cat, operatingSystem: p.os, ...(own ? { downloadUrl: BASE + p.href, isAccessibleForFree: true } : { sameAs: p.href }), offers: { '@type': 'Offer', price: '0', priceCurrency: t.lang === 'tr' ? 'TRY' : 'USD' } });
   return page(t, p, head(t, p.id, x.title, x.desc, [person, app, crumb(t, p), faqLd(x.notes)]),
-    hero(t, p, x.text, `<a class="go" href="${p.href}">${x.go}</a><a class="more" href="${p.repo === p.href ? '#' + n[0] : p.repo}">${p.repo === p.href ? t.nav[0][1] : x.repoName}</a>`, x.sub),
+    hero(t, p, x.text, `<a class="go" href="${p.href}">${x.go}</a><a class="more" href="${own || p.repo === p.href ? '#' + n[0] : p.repo}">${own || p.repo === p.href ? t.nav[0][1] : x.repoName}</a>`, x.sub),
     `<section class="band wrap shot">${pic(p, t.lang)}</section>
-<section class="band field" id="${n[0]}"><div class="wrap feats">${x.groups.map(g => `<div><h2>${g[0]}</h2><ul>${g[1].map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div></section>
+${x.stories ? `<section class="band wrap stories">${x.stories.map(s => `<article><div><h2>${s[1]}</h2>${s[2].map(q => `<p>${q}</p>`).join('')}</div><img src="/img/${t.lang}/${s[0]}.webp" width="${p.size[0]}" height="${p.size[1]}" alt="${esc(s[3])}" ${lazy}></article>`).join('\n')}</section>\n` : ''}<section class="band field" id="${n[0]}"><div class="wrap feats">${x.groups.map(g => `<div><h2>${g[0]}</h2><ul>${g[1].map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div></section>
 ${p.install ? `<section class="band wrap split"><h2>${x.installT}</h2><div><pre tabindex="0"><code>${p.install}</code></pre><p>${x.installP}</p></div></section>` : ''}
-${faq(t, x.notes, n[1])}`, end(t, p, [[x.repoName, p.repo]], HOME[t.lang].foot));
+${faq(t, x.notes, n[1])}`, end(t, p, own ? [] : [[x.repoName, p.repo]], HOME[t.lang].foot));
 }
 function khubPage(t, p) {
   const id = t.nav.map(n => n[0]);
@@ -124,6 +126,7 @@ put('vercel.json', JSON.stringify({ $schema: 'https://openapi.vercel.sh/vercel.j
   /* the earlier addresses of the site lead to the new one */
   redirects: ['klydo-dev.vercel.app', 'kovuki.vercel.app'].flatMap(value => ['/', '/:path*'].map(source => ({ source, has: [{ type: 'host', value }], destination: BASE + source, permanent: true }))),
   headers: [{ source: '/(.*)', headers: [['Content-Security-Policy', csp], ['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'], ['Cross-Origin-Opener-Policy', 'same-origin'], ['Cross-Origin-Resource-Policy', 'same-site'], ['Access-Control-Allow-Origin', BASE]].map(h => ({ key: h[0], value: h[1] })) },
+    { source: '/download/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }] }, null, 2) + '\n');
 for (const f of ['style.css', 'boot.js', 'world.js', 'app.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
 /* the one address that does something on the server: suggestions from Khub */

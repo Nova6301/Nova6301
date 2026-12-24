@@ -1,4 +1,4 @@
-// The 3D world of the site: four floating islands, drawn with WebGL. Everything here is written for this site, no library is used.
+// The 3D world of the site: five floating islands, drawn with WebGL. Everything here is written for this site, no library is used.
 // The page works without it: when WebGL is missing or the visitor wants less motion, the drawn landscape of art.js stays.
 'use strict';
 (() => {
@@ -84,10 +84,11 @@
     h: [71, (r, l) => { r(0, 0, 27, 100); l([...arc(35.5, 62, 22, PI, TAU), [57.5, 100]]); }], u: [71, (r, l) => { l([[13.5, 26], ...arc(35.5, 64, 22, PI, 0)]); r(44, 26, 27, 74); }],
     c: [63, (r, l) => l(arc(37.5, 63, 24, -.735, .735 - TAU, 34))], r: [50, (r, l) => { r(0, 26, 27, 74); l([...arc(42.5, 68, 28.5, PI, PI * 1.5, 14), [50, 39.5]]); }],
     s: [59, (r, l) => l([[56, 35.5], ...arc(23.5, 49.25, 13.75, PI * 1.5, PI * .5, 12), ...arc(35, 76.75, 13.75, -PI / 2, PI / 2, 12), [2, 90.5]], 19.5)],
+    a: [75, (r, l, b, o) => { o(37.5); r(48, 26, 27, 74); }], j: [50, (r, l) => l([[36.5, 32], ...arc(14, 64, 22.5, 0, PI / 2, 14), [2, 86.5]])],
     M: [112, (r, l, b) => { b([[28, 0], [56, 46], [56.1, 46], [84, 0]], [[27, 48], [50, 88], [62, 88], [85, 48]]); r(0, 0, 27, 100); r(85, 0, 27, 100); }],
   };
   const DEEP = 34, glyph = (b, c, face, side, z0 = -DEEP / 2, z1 = DEEP / 2, o = {}) => GLYPH[c][1]((x, y, w, h) => b.band([[x, y], [x, y + h]], [[x + w, y], [x + w, y + h]], z0, z1, face, side, o), (p, w = 27) => b.line(p, w, z0, z1, face, side, o), (L, R) => b.band(L, R, z0, z1, face, side, o), x => b.ring(x, 63, 24, 27, z0, z1, face, side, o));
-  const word = (text, face, side, g = 0) => { let x = 0; const out = []; for (const c of text) { if (c === ' ') { x += 20; continue; } const w = GLYPH[c][0]; out.push({ c, x: x + w / 2, w, y: 0, v: 0, q: 0, wait: 0, mesh: build(b => b.in(M(S(.1, -.1, .1), T(-w / 2, -100, 0)), () => glyph(b, c, face, side, undefined, undefined, { g }))) }); x += w + 6; } for (const l of out) l.x = (l.x - (x - 6) / 2) / 10; return out; };
+  const word = (text, face, side, g = 0) => { let x = 0; const out = []; for (const c of text) { if (c === ' ') { x += 20; continue; } const w = GLYPH[c][0]; out.push({ c, x: x + w / 2, w, y: 0, v: 0, q: 0, wait: 0, mesh: build(b => b.in(M(S(.1, -.1, .1), T(-w / 2, -100, 0)), () => { glyph(b, c, face, side, undefined, undefined, { g }); if (c === 'j') b.plate(arc(36.5, 11, 14, 0, TAU, 28).slice(1), -DEEP / 2, DEEP / 2, '#ff3b30', '#b3201c', { g: .55 }); })) }); x += w + 6; } for (const l of out) l.x = (l.x - (x - 6) / 2) / 10; return out; };
 
   /* ---------- things that stand on the islands ---------- */
   const pine = (b, x, y, z, s, c, r) => b.in(M(T(x, y, z), RY(r() * 6), S(s, s * mix(.9, 1.25, r()), s)), () => { b.cyl(0, -.3, 0, .16, .13, .9, 5, '#6b4030'); for (let i = 0; i < 3; i++) b.cyl(0, .5 + i * .75, 0, 1.05 - i * .25, i === 2 ? 0 : .25, 1.15, 7, shade(c, .84 + i * .13 + r() * .06)); });
@@ -114,11 +115,12 @@
   /* places on the island that are free: not under the word, not over the edge, not in "no" */
   const scatter = (r, n, o, no, f) => { for (let i = 0, k = 0; k < n && i < n * 30; i++) { const a = r() * TAU, q = sqrt(r()) * .88, x = cos(a) * o.rx * q, z = sin(a) * o.rz * q; if (z > -3.4 && z < 7.5 && abs(x) < o.free || no.some(c => Math.hypot(x - c[0], z - c[1]) < c[2])) continue; k++; f(x, o.h(x, z) * (1 - smooth(.84, 1, q)), z); } };
 
-  /* ---------- the four worlds ---------- */
+  /* ---------- the five worlds ---------- */
   const plain = (z, a = 3.2, c = 8) => smooth(a, c, abs(z));
   const FACTS = {
     kovuki: { text: 'Kovuki', face: '#ffffff', side: '#e8834a', ghost: [27.6, 0, 2.4, 1.5, -.25] },
     khub: { text: 'Khub', face: '#ffffff', side: '#4aa3ff', ghost: [21.8, 0, 6.2, 1.35, -.35] },
+    kadraj: { text: 'Kadraj', face: '#ffffff', side: '#ffb52e', glow: .12, ghost: [20.8, 0, 7.4, 1.3, -.3] },
     kcord: { text: 'Kcord', face: '#ffffff', side: '#a37bff', glow: .34, ghost: [25.4, 0, -4, 5, -.28] },
     music: { text: 'K Music', face: '#ffffff', side: '#ffb53d', ghost: [-4, 3.1, 13.6, 1.2, 0], dance: true },
   };
@@ -162,6 +164,51 @@
       });
       let q = at(-1.9, 14.6, .55); fan(...q, 2.55, P[2], blade, 4); for (const x of [-2.3, 2.3]) { q = at(x, 8.9, 1.85); fan(...q, 1.55, P[2], hot, 6); }
       { const c = cos(.4), s = sin(.4); fan(-23 + 3.1 * s, 7.1, -5 + 3.1 * c, 3.7, .4, blade, 3); }
+    },
+    kadraj(add, dyn) {
+      const o = { rx: 35, rz: 22, depth: 30, seed: 47, free: 24.5, dirt: '#0e6b48', rock: '#12523f', deep: '#06262a', h: (x, z) => smooth(-13, -19, z) * 1.6, top: (x, z, y, r) => shade(blend('#149455', '#3cc274', clamp(.45 + .8 * noise(x * .12, z * .12))), .93 + r() * .13) };
+      const CAM = M(T(-28.6, 9.2, 3.8), RY(.72), S(1.2)), CLAP = M(T(11.6, .2, 16.2), RY(-.22), RX(-.14), S(.84)), INK = '#17181f';
+      /* the big picture behind the word: an evening at the lake */
+      const W = 38, H = 17.4, Y = 3, Z = -10.5;
+      add(b => {
+        const r = rng(23); island(b, o);
+        b.in(T(0, Y, Z), () => {
+          b.box(0, -.7, -.6, W + 1.6, H + 1.4, 1, INK, { top: '#2b2d38' }); const P = (pts, z, c, g = .8) => { const m = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]); pts.forEach((p, i) => b.tri([...m, z], [...p, z], [...pts[(i + 1) % pts.length], z], c, [0, 0, 1], { g })); }, w = W / 2;
+          const sky = ['#ffb35c', '#ff9566', '#f0757a', '#c25a92', '#8a4aa3', '#5a3f9c', '#38307f', '#262664']; sky.forEach((c, i) => P([[-w, 6 + i * H * .087], [w, 6 + i * H * .087], [w, min(H, 6 + (i + 1) * H * .087)], [-w, min(H, 6 + (i + 1) * H * .087)]], .1, c));
+          P(arc(7.5, 8.4, 3.3, 0, TAU, 30).slice(1), .16, '#fff0c0', 1);
+          const hill = (z, c, base, a, s, y0 = 0) => { let x = -w, p = base; while (x < w) { const n = min(w, x + 1.6 + r() * 2.6), q = base + noise(n * .19 + s, s) * a; P([[x, y0], [n, y0], [n, q], [x, p]], z, shade(c, .95 + r() * .1)); x = n; p = q; } };
+          hill(.2, '#a4508f', 9.4, 2.4, 3, 6); hill(.26, '#6b3a86', 7.9, 1.7, 9, 6); P([[-w, 0], [w, 0], [w, 6.1], [-w, 6.1]], .3, '#f59a5f'); for (let i = 0; i < 26; i++) { const x = (r() - .5) * 11 + 7.5, y = .6 + r() * 5, l = .7 + r() * 2.6; P([[x - l, y], [x + l, y], [x + l, y + .13], [x - l, y + .13]], .34, '#ffe0a0', 1); }
+          for (let i = 0; i < 22; i++) { const s = i % 2 ? 1 : -1, x = s * (w - .6 - r() * 8.5), k = 2.4 + r() * 3.4; for (let j = 0; j < 3; j++) { const u = k * (.34 - j * .08), y = 1.2 + k * (.3 + j * .55); const L = max(-w, x - u), R = min(w, x + u); P([[L, y], [R, y], [clamp(x, L, R), y + k * .9]], .4 + i * .004, i % 3 ? '#251a4a' : '#321f5c', .7); } } P([[-w, 0], [w, 0], [w, 1.3], [5, .5], [-5, .5], [-w, 1.5]], .52, '#1c143c', .7);
+          b.in(T(-w + 1.9, H - 1.9, .5), () => { b.ball(0, 0, 0, .62, 2, '#ff3b30', { g: 1, s: [1, 1, .4] }); for (let i = 0; i < 3; i++) b.box(1.7 + i * .95, -.5, 0, .55, 1, .1, '#ffffff', { g: 1 }); });
+          for (const x of [-14.5, 14.5]) { b.box(x, -4.2, -1.3, 1, H + 2, .8, '#6b4a33'); b.in(M(T(x, -4, -1.4), RX(-.42)), () => b.box(0, 0, 0, .7, 14, .6, '#7d583d')); b.box(x, -3.7, -3.4, 2.6, 1.1, 2.4, '#d8c7a0'); }
+        });
+        /* camera stand */
+        for (const a of [.4, 2.5, 4.6]) b.in(M(T(-28.6, 8.4, 3.8), RY(a), RX(.36)), () => { b.box(0, -9, 0, .5, 9, .5, '#2b2d38'); b.box(0, -5.2, 0, .8, 1.1, .8, '#ffb52e'); }); b.cyl(-28.6, 8, 3.8, 1, 1.2, 1, 14, INK);
+        /* a film strip runs over the grass and falls off the edge like a river */
+        { const N = 64, at = i => { const t = i / N, a = min(1, t / .72), d = max(0, (t - .72) / .28); return [mix(-9, 2.4, a) + sin(a * 5.2) * 5.4 * (1 - a * .35) + d * 1.2, d ? .3 - 26 * d ** 1.5 : .16, mix(7.2, 21.6, a) + (d ? 1.7 * sqrt(d) : 0)]; }, sd = i => { const p = at(max(0, i - 1)), q = at(min(N, i + 1)), l = Math.hypot(q[0] - p[0], q[2] - p[2]) || 1; return i > N * .72 ? [1, 0] : [(q[2] - p[2]) / l, -(q[0] - p[0]) / l]; }, sides = Array.from({ length: N + 1 }, (_, i) => sd(i)), v = (i, u, h = 0) => { const p = at(i), s = sides[floor(i)] || sides[N], e = sides[min(N, floor(i) + 1)], f = i - floor(i), up = i > N * .72; return [p[0] + mix(s[0], e[0], f) * u, p[1] + (up ? h * .3 : h), p[2] + mix(s[1], e[1], f) * u + (up ? h : 0)]; }, col = ['#ffb52e', '#ff6b4a', '#59d3e6', '#fff0d0', '#b48cff'], up = [0, 1, .6];
+          for (let i = 0; i < N; i++) { b.quad(v(i, -2), v(i, 2), v(i + 1, 2), v(i + 1, -2), INK, up); for (const s of [-1.68, 1.68]) for (const k of [.12, .62]) b.quad(v(i + k, s - .17, .07), v(i + k, s + .17, .07), v(i + k + .26, s + .17, .07), v(i + k + .26, s - .17, .07), '#fff6e0', up, { g: .35 }); if (i % 3 < 2) b.quad(v(i + (i % 3 ? 0 : .2), -1.28, .08), v(i + (i % 3 ? 0 : .2), 1.28, .08), v(i + 1, 1.28, .08), v(i + 1, -1.28, .08), col[floor(i / 3) % 5], up, { g: .3 }); } }
+        /* lights */
+        for (const [x, z, h, a] of [[-31, -5, 12.5, .75], [30.5, -5.5, 13.5, -.7], [-20.5, -14.5, 9, .3]]) { b.cyl(x, o.h(x, z), z, .2, .16, h, 8, '#2b2d38'); for (let i = 0; i < 3; i++) b.in(M(T(x, o.h(x, z) + 2.4, z), RY(i * TAU / 3), RX(.85)), () => b.box(0, -3.4, 0, .22, 3.4, .22, '#2b2d38')); b.in(M(T(x, h + 1 + o.h(x, z), z), RY(a), RX(.3)), () => { b.in(RX(PI / 2), () => { b.cyl(0, -1.6, 0, 1.1, 1.7, 2.6, 18, INK); b.cyl(0, 1, 0, 1.5, 1.5, .12, 18, '#fff3c4', { g: 1 }); }); for (const [px, py, w, l] of [[0, 1.75, 3, 1.6], [0, -1.75, 3, 1.6]]) b.in(M(T(px, py, 1), RX(py > 0 ? -.45 : .45)), () => b.box(0, 0, l / 2, w, .1, l, '#2b2d38')); for (const s of [-1, 1]) b.in(M(T(s * 1.75, 0, 1), RY(s * .45)), () => b.box(0, -1.4, .8, .1, 2.8, 1.6, '#2b2d38')); }); }
+        /* the clapperboard, its upper arm moves */
+        b.in(CLAP, () => { b.box(0, 0, 0, 7.4, 4.7, .5, INK, { top: '#2b2d38' }); for (let i = 0; i < 7; i++) b.plate([[-3.7 + i * 1.06, 4.75], [-3.1 + i * 1.06, 4.75], [-2.7 + i * 1.06, 5.55], [-3.3 + i * 1.06, 5.55]], -.27, .27, i % 2 ? INK : '#ffffff', i % 2 ? INK : '#dddddd'); for (const [x, y, w] of [[0, 3.3, 6.6], [0, 1.75, 6.6]]) b.box(x, y, .27, w, .09, .05, '#ffffff', { g: .3 }); for (const x of [-1.2, 1.3]) b.box(x, .35, .27, .09, 1.4, .05, '#ffffff', { g: .3 }); b.in(M(T(-2.6, 3.97, .28), S(.0085, -.0085, .01), T(-50, -50, 0)), () => glyph(b, 'K', '#ffb52e', '#ffb52e', 0, 6, { g: .5 })); for (const [x, w] of [[.3, 3.4], [2.8, .8]]) b.box(x, 3.82, .27, w, .28, .06, '#8d90a0'); b.ball(-2.4, 1.05, .28, .42, 2, '#ff3b30', { g: .9, s: [1, 1, .3] }); b.box(.05, .9, .27, 1.6, .3, .06, '#8d90a0'); b.box(2.5, .9, .27, 1.5, .3, .06, '#8d90a0'); b.in(M(T(0, 4.2, -.3), RX(.42)), () => b.box(0, -4.6, -.2, 1, 4.6, .3, '#2b2d38')); });
+        /* chair of the director */
+        b.in(M(T(-18.6, 0, 14.2), RY(.55), S(.92)), () => { for (const s of [-1, 1]) { b.in(M(T(0, 0, s * 1.05), RZ(.62)), () => b.box(0, -.2, 0, .25, 3.6, .22, '#c9824e')); b.in(M(T(0, 0, s * 1.05), RZ(-.62)), () => b.box(0, -.2, 0, .25, 3.6, .22, '#b06f40')); } b.in(RY(PI / 2), () => { b.box(0, 2.35, 0, 2.7, .22, 2.6, '#ff4b3a'); for (const s of [-1, 1]) { b.box(s * 1.35, 2.4, -1, .24, 3.3, .24, '#c9824e'); b.box(s * 1.35, 3.5, 0, .3, .2, 2.5, '#c9824e'); } b.box(0, 4.35, -1, 2.6, 1.3, .16, '#ff4b3a'); }); });
+        /* the big microphone */
+        b.in(M(T(28.6, 0, 6.8), RY(-.4)), () => { b.cyl(0, 0, 0, 1.9, 1.7, .5, 26, INK, { top: '#2b2d38' }); b.cyl(0, .4, 0, .24, .24, 5, 10, '#c4c8d4'); b.in(T(0, 7.6, 0), () => { b.tube(1.95, .16, PI, TAU, 22, '#c4c8d4'); b.cyl(0, -1.35, 0, 1.15, 1.25, 1.3, 26, INK); b.cyl(0, -.1, 0, 1.36, 1.36, .28, 26, '#ffb52e'); b.ball(0, .75, 0, 1.36, 3, '#cfd4e2', { s: [1, 1.15, 1] }); for (const y of [.35, .95, 1.5]) b.cyl(0, y, 0, 1.39 * sqrt(1 - ((y - .7) / 1.56) ** 2), 1.39 * sqrt(1 - ((y - .7) / 1.56) ** 2), .1, 26, '#8d93a6'); b.ball(0, -.75, 1.18, .17, 1, '#ff3b30', { g: 1 }); }); });
+        /* boxes, reels and trees around the set */
+        for (const [x, z, s, a] of [[21.6, 13, 1.7, .3], [23.8, 11.4, 1.5, -.2], [22.6, 12.4, 1.2, .7]]) b.in(M(T(x, s === 1.2 ? 1.62 : 0, z), RY(a)), () => { b.box(0, 0, 0, s, s * .95, s, INK, { top: '#2b2d38' }); for (const k of [-1, 1]) b.box(k * s * .46, 0, 0, s * .12, s * .97, s * 1.03, '#c4c8d4'); });
+        const no = [[-28.6, 3.8, 5], [11.6, 16.2, 5], [-18.6, 14.2, 3.6], [28.6, 6.8, 4], [22.6, 12.4, 3], [-31, -5, 3], [30.5, -5.5, 3], [-20.5, -14.5, 2.5], [-4, 11, 7.5], [0, 17, 6], [21, 5.5, 3.6], [0, -11, 6], [-9, -11, 7], [9, -11, 7], [-15, -11, 5], [15, -11, 5]];
+        scatter(r, 40, o, no, (x, y, z) => r() < .7 ? pine(b, x, y, z, mix(1, 1.7, r()) * (z > 3 ? .6 : 1), r() < .5 ? '#0c6b4d' : '#0f7d55', r) : tree(b, x, y, z, mix(.8, 1.2, r()), ['#ffb52e', '#ff8a4a'][floor(r() * 2)], r)); scatter(r, 16, o, no, (x, y, z) => rock(b, x, y, z, mix(.35, .8, r()), '#8fb8a2', r));
+      });
+      /* the film camera, it follows the word with its two reels turning */
+      const body = build(b => { b.box(0, 0, 0, 3.2, 3.6, 5.2, INK, { top: '#2b2d38' }); b.box(1.63, .5, .2, .08, 2.6, 3.8, '#2f323f'); b.box(1.68, 1.2, 1.2, .08, .35, 1.4, '#ffb52e', { g: .4 }); b.ball(1.66, 2.6, -1.2, .27, 1, '#ff3b30', { g: 1 }); b.in(M(T(0, 1.8, 2.6), RX(PI / 2)), () => { b.cyl(0, 0, 0, 1.35, 1.35, .9, 24, '#2f323f'); b.cyl(0, .9, 0, 1.15, 1.15, .9, 24, INK); b.cyl(0, 1.3, 0, 1.22, 1.22, .22, 24, '#ffb52e'); b.cyl(0, 1.8, 0, 1.3, 1.6, .7, 24, '#2f323f'); b.cyl(0, 2.51, 0, 1.4, 1.4, .02, 24, '#7fd8f2', { g: .55 }); b.cyl(0, 2.54, 0, .75, .75, .02, 24, '#2a5a9a', { g: .5 }); b.cyl(.55, 2.57, -.55, .24, .24, .02, 12, '#ffffff', { g: 1 }); }); b.box(0, 3.7, 2.4, 2.9, .16, 1.9, '#2f323f'); b.box(-.9, 2.6, -3.1, .9, .9, 1.6, INK); b.box(0, 3.6, -.2, .7, .9, 3.6, '#2f323f'); });
+      const film = build(b => { b.in(RY(PI / 2), () => { b.ring(0, 0, 1.75, .5, -.35, .35, '#ffb52e', '#c9851a', { bev: .06 }); b.ring(0, 0, .5, .45, -.35, .35, '#ffb52e', '#c9851a', { bev: .06 }); for (let i = 0; i < 5; i++) b.in(RZ(i * TAU / 5), () => b.box(0, .6, 0, .42, 1, .5, '#ffc95e')); b.ring(0, 0, 1.2, .9, -.2, .2, '#3a2a22', '#3a2a22', { bev: 0 }); }); });
+      const pan = t => mul(CAM, M(RY(1.05 + sin(t * .45) * .16), RX(sin(t * .7) * .035))); dyn(body, pan); for (const [z, y, s] of [[1.55, 6.35, 1], [-2.1, 6.05, .88]]) dyn(film, t => M(pan(t), T(0, y, z), RX(t * 1.5), S(s)));
+      const arm = build(b => { for (let i = 0; i < 7; i++) b.plate([[.0 + i * 1.06, 0], [.6 + i * 1.06, 0], [.2 + i * 1.06, .8], [-.4 + i * 1.06, .8]], -.27, .27, i % 2 ? INK : '#ffffff', i % 2 ? INK : '#dddddd'); b.cyl(0, .1, 0, .3, .3, .1, 10, '#c4c8d4'); });
+      dyn(arm, t => { const q = t % 4.2, a = q < 2.9 ? .5 * smooth(.35, 1.2, q) : q < 3.02 ? .5 * (1 - (q - 2.9) / .12) : .06 * max(0, sin((q - 3.02) * 26)) * Math.exp(-(q - 3.02) * 7); return mul(CLAP, M(T(-3.7, 5.6, 0), RZ(a))); });
+      /* four corners that keep the word in the picture, like the sign of the program */
+      const corner = build(b => { b.band([[0, 0], [0, 6.2]], [[.95, .95], [.95, 6.2]], -.4, .4, '#ffc247', '#c9851a', { bev: .12, g: .5 }); b.band([[0, 0], [6.2, 0]], [[.95, .95], [6.2, .95]], -.4, .4, '#ffc247', '#c9851a', { bev: .12, g: .5 }); });
+      for (const x of [-1, 1]) for (const y of [0, 1]) dyn(corner, t => { const q = t % 5, k = 1.5 * Math.exp(-q * 1.6) * cos(q * 7), w = (y ? 23 : 25.2) + k + sin(t * 1.3) * .25; return M(T(x * w, y ? 22.6 + k * .6 : .7 - k * .3, y ? -7.4 : 6.4), S(-x * 1.02, y ? -1.02 : 1.02, 1)); });
     },
     kcord(add, dyn) {
       const o = { rx: 34, rz: 22, depth: 30, seed: 21, free: 21, dirt: '#5a2fb4', rock: '#46258f', deep: '#1c0d4d', h: (x, z) => plain(z) * (.9 * noise(x * .14 + 3, z * .14) + .4) + smooth(-6, -15, z) * (2 + 2 * noise(x * .1, 4)), top: (x, z, y, r) => shade(blend('#5b35d6', '#8c5cff', clamp(.4 + .6 * noise(x * .13, z * .13) + y * .06)), .9 + r() * .17) };
@@ -210,6 +257,7 @@
   const LOOK = {
     kovuki: { s: ['#123f78', '#3aa0b4', '#ffcb8a', '#d9718a'], key: ['#ffe2bb', 2.7], up: ['#86c6d8', 1.05], down: ['#a8606e', .95], sun: ['#ffe2a6', .5], star: .5, dot: ['#ffe9a8', .8] },
     khub: { s: ['#0a43a6', '#1f86ec', '#c6eeff', '#2f7fe0'], key: ['#ffffff', 2.3], up: ['#8cc4ff', 1.15], down: ['#0b3c8c', .9], sun: ['#e9f8ff', .45], star: .15, dot: ['#8ff2ff', 1] },
+    kadraj: { s: ['#05474a', '#12a07c', '#d8f59a', '#1f9d6c'], key: ['#fff0c8', 2.45], up: ['#8fe0c0', 1.05], down: ['#0c5a48', .95], sun: ['#f6ffc4', .45], star: .3, dot: ['#ffd36b', 1.1] },
     kcord: { s: ['#170a4a', '#5a2fe0', '#ff9fe0', '#5a2bd0'], key: ['#efe6ff', 2.3], up: ['#8f6bff', 1.1], down: ['#3a1a9c', .9], sun: ['#d9c6ff', .5], star: 1, dot: ['#ffd98a', 1.2] },
     music: { s: ['#6f0c33', '#ee3560', '#ffcf86', '#d02c5c'], key: ['#ffe0bd', 2.3], up: ['#ff9aa0', .95], down: ['#7a1038', .9], sun: ['#ffc27a', .4], star: .25, dot: ['#ffd36b', 1.2] },
     end: { s: ['#1b2a6e', '#cf5a92', '#ffd79a', '#a8508f'], key: ['#ffe3c4', 2.3], up: ['#c79ad0', 1.05], down: ['#4a3570', .9], sun: ['#ffdca6', .6], star: .7, dot: ['#ffe9a8', .6] },
@@ -234,7 +282,7 @@ else c=a*(mix(down,up,n.y*.5+.5)*.62+key*d*s*.62)+up*pow(1.-max(dot(n,v),0.),4.)
 c=mix(c,a*1.5,g);float z=distance(cam,w);float f=1.-exp(-max(0.,z-fog.x)*fog.y);f=max(f,smoothstep(fog.z,fog.z-34.,w.y)*.92);
 c=mix(c,sky(gl_FragCoord.xy),clamp(f,0.,1.));c=mix(vec3(dot(c,vec3(.3,.6,.1))),c,1.08);o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
     back = prog(`void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,.99999,1);}`,
-      `uniform float t,star;uniform vec4 kind;uniform vec2 turn;out vec4 o;${SKY}
+      `uniform float t,star,iris;uniform vec4 kind;uniform vec2 turn;out vec4 o;${SKY}
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}vec3 l(float r,float g,float b){return pow(vec3(r,g,b)/255.,vec3(2.2));}
 void main(){vec2 f=gl_FragCoord.xy;vec3 c=sky(f);float y=f.y/res.y;
 vec2 g=(f/res.y+turn)*26.,i=floor(g),q=fract(g)-.5;float r=h(i);if(r>.86){vec2 b=vec2(h(i+7.),h(i+3.))-.5;float e=length(q-b*.7);c+=star*smoothstep(.42,.75,y)*smoothstep(.09+.05*h(i+1.),.0,e)*(.6+.4*sin(t*2.+r*90.));}
@@ -242,15 +290,16 @@ vec2 u=((2.*f-res)/res.y-disc.xy)/disc.z;float d=length(u);if(d<1.05){float w=fw
 B=mix(B,l(150.,196.,242.),smoothstep(.02+w,.02,abs(d-.88)-.035));float b=fract((a-t*.7)/6.2832*7.+d*.42);float bl=smoothstep(0.,.05,b)*smoothstep(.62,.57,b)*smoothstep(.2,.24,d)*smoothstep(.8,.76,d);B=mix(B,l(96.,164.,238.),bl);B=mix(B,l(13.,111.,224.),smoothstep(.2+w,.2,d));
 vec3 k[4];k[0]=vec3(-.32,.36,.2);k[1]=vec3(.36,-.12,.29);k[2]=vec3(-.36,-.4,.13);k[3]=vec3(.3,.52,.1);for(int j=0;j<4;j++)C=mix(C,l(201.,184.,255.),smoothstep(k[j].z+w,k[j].z,distance(u,k[j].xy)));
 D=mix(D,l(66.,54.,74.),smoothstep(.62,.8,fract(d*13.))*step(.42,d));D+=.16*pow(abs(cos(a*1.-.6)),26.)*step(.41,d);float lb=smoothstep(.41+w,.41,d);D=mix(D,cos(a+t*1.3)>0.?l(255.,197.,61.):l(255.,138.,61.),lb);D=mix(D,l(24.,18.,28.),smoothstep(.05+w,.05,d));
-c=mix(c,A*kind.x+B*kind.y+C*kind.z+D*kind.w,smoothstep(1.,1.-w,d));}
+float ia=mod(a+t*.12,.8976)-.4488,op=.50+.13*sin(t*.55),hx=d*cos(ia);vec3 E=mix(l(20.,30.,36.),l(52.,70.,78.),fract((a+t*.12+hx*1.5)/.8976));E=mix(l(255.,244.,196.),E,smoothstep(op,op+w,hx));E=mix(E,l(255.,181.,46.),smoothstep(.03+w,.03,abs(d-.9)-.03));E=mix(E,l(14.,20.,26.),smoothstep(.93,.93+w,d));
+c=mix(c,A*kind.x+B*kind.y+C*kind.z+D*kind.w+E*iris,smoothstep(1.,1.-w,d));}
 o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
     depth = prog(`layout(location=0)in vec3 p;uniform mat4 L,M;void main(){gl_Position=L*M*vec4(p,1);}`, `void main(){}`);
     dots = prog(`layout(location=0)in vec4 a;uniform mat4 V,M;uniform float t,px;out float al;void main(){float s=a.w;vec3 p=a.xyz;p.y=mod(p.y+t*(.35+s*.8),26.)-2.;p.x+=sin(t*.5+s*50.)*1.6;p.z+=cos(t*.4+s*70.)*1.6;gl_Position=V*M*vec4(p,1);gl_PointSize=px*(.35+s*s)/gl_Position.w;al=(.45+.55*sin(t*(1.+s*2.)+s*99.))*smoothstep(-2.,1.,p.y)*smoothstep(24.,17.,p.y);}`, `in float al;uniform vec3 c;out vec4 o;void main(){float d=length(gl_PointCoord-.5)*2.;o=vec4(c*al*(pow(max(0.,1.-d),2.)*.55+smoothstep(.34,.2,d)),0);}`);
   } catch (e) { console.warn(e); return flat(); }
 
   /* ---------- put the archipelago together: the islands stand on a ring and look outwards ---------- */
-  const RING = 74, only = host.dataset.world, NAMES = ['kovuki', 'khub', 'kcord', 'music'], ORDER = only === 'home' ? NAMES : [only];
-  const isles = ORDER.map((id, i) => { const f = FACTS[id]; let wide = -6; for (const c of f.text) wide += c === ' ' ? 20 : GLYPH[c][0] + 6; return { ...f, id, a: i * PI / 2, y: [0, -7, 3, -4][i], st: [], dy: [], letters: [], half: wide / 20, up: 1 }; });
+  const RING = 90, only = host.dataset.world, NAMES = ['kovuki', 'khub', 'kadraj', 'kcord', 'music'], SUN = { kovuki: 0, khub: 1, kcord: 2, music: 3, kadraj: 4 }, ORDER = only === 'home' ? NAMES : [only];
+  const isles = ORDER.map((id, i) => { const f = FACTS[id]; let wide = -6; for (const c of f.text) wide += c === ' ' ? 20 : GLYPH[c][0] + 6; return { ...f, id, a: i * TAU / ORDER.length, y: [0, -7, 1, 4, -4][i], st: [], dy: [], letters: [], half: wide / 20, up: 1 }; });
   /* the island the visitor looks at comes first, the others rise out of the clouds while the picture already moves */
   const raise = (i, first) => { const s = isles[i]; WORLDS[s.id](f => s.st.push(build(f)), (mesh, f) => s.dy.push({ mesh, f })); s.letters = word(s.text, s.face, s.side, s.glow); s.letters.forEach((l, k) => { l.wait = first ? .3 + k * .1 : 0; l.y = first ? 27 : 0; }); s.up = first ? 0 : 1; };
   const buddy = ghostMesh('#ffffff'), jump = { y: 0, v: 0, r: 0 }, clouds = [1, 2, 3].map(s => build(b => { const r = rng(s * 7); for (let i = 0; i < 8; i++) { const q = i / 7 - .5; b.ball(q * 13, (.25 - q * q) * 5 + r() * .8, (r() - .5) * 4, 1.9 + (.25 - q * q) * 7 + r() * .8, 2, '#ffffff', { k: 3, soft: 1, s: [1.15, .8, 1] }); } }));
@@ -271,7 +320,7 @@ o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
   let buddyAt = null, since = 0, W = 0, H = 0, scale = min(devicePixelRatio || 1, 2), slow = 0, shadeOn = 1, p = 0, spin = 0, spinV = 0, drag = null, mx = 0, my = 0, lx = 0, ly = 0, before = 0, time = 0, view = null, seen = true, here = 0, down = 0;
   const size = () => { const r = canvas.getBoundingClientRect(); W = r.width; H = r.height; const w = max(1, Math.round(W * scale)), h = max(1, Math.round(H * scale)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } };
   const goal = () => { if (!last) return 0; const y = scrollY; for (let i = 0; i < last; i++) { const a = stops[i].offsetTop, b = stops[i + 1].offsetTop; if (y < b) return i + smooth(.22, .98, (y - a) / (b - a)); } return last; };
-  const pose = i => { const asp = W / H, tall = asp < 1, fov = tall ? .82 : .56, k = Math.tan(fov / 2); if (last && i === last) return { a: TAU + .5, f: [0, tall ? -6 : -2, 0], d: tall ? 118 / (k * asp) : max(128 / (k * asp), 118 / k * .62) * 1.12, pitch: .36, ox: tall ? 0 : .19, oy: tall ? .28 : .16, fov }; const s = isles[i], R = last ? RING : 0; return { a: s.a, R, y: s.y + 5.6, d: max((s.half + 7) / (k * asp * (tall ? .96 : .8)), 15.5 / (k * .62)), pitch: .2, ox: 0, oy: tall ? .3 : .2, fov }; };
+  const pose = i => { const asp = W / H, tall = asp < 1, fov = tall ? .82 : .56, k = Math.tan(fov / 2); if (last && i === last) return { a: TAU + .5, f: [0, tall ? -6 : -2, 0], d: (tall ? 118 / (k * asp) : max(128 / (k * asp), 118 / k * .62) * 1.12) * 1.18, pitch: .36, ox: tall ? 0 : .19, oy: tall ? .28 : .16, fov }; const s = isles[i], R = last ? RING : 0; return { a: s.a, R, y: s.y + 5.6, d: max((s.half + 7) / (k * asp * (tall ? .96 : .8)), 15.5 / (k * .62)), pitch: .2, ox: 0, oy: tall ? .3 : .2, fov }; };
   const camera = () => {
     const i = min(floor(p), max(0, last - 1)), e = last ? p - i : 0, A = pose(i), B = last ? pose(i + 1) : A, hump = sin(PI * e), at = q => q.f || [sin(q.a) * q.R, q.y, cos(q.a) * q.R], a = mix(A.a, B.a, e);
     let f; if (A.f || B.f) { const x = at(A), y = at(B); f = x.map((v, k) => mix(v, y[k], e)); } else { const R = mix(A.R, B.R, e) * (1 - .32 * hump); f = [sin(a) * R, mix(A.y, B.y, e) + 5 * hump, cos(a) * R]; }
@@ -297,9 +346,9 @@ o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
     if (near !== here) { here = near; if (isles[near]) isles[near].letters.forEach((l, k) => { l.hop = .1 + k * .09; }); }
     stops.forEach((s, i) => { const o = 1 - smooth(.02, .14, abs(p - i)); s.style.setProperty('--o', o.toFixed(3)); s.classList.toggle('off', o < .05); });
     const names = only === 'home' ? [...NAMES, 'end'] : [only], a = LOOK[names[c.i]].v, b = LOOK[names[min(c.i + 1, names.length - 1)]].v, L = a.map((x, i) => mix(x, b[i], c.e)), v3 = i => L.slice(i, i + 3);
-    const kind = [0, 0, 0, 0], show = c.e < .5 ? c.i : c.i + 1, side = W / H < 1 ? .28 : .62 * min(1, W / H / 1.6); kind[only === 'home' ? show % 4 : NAMES.indexOf(only)] = 1;
+    const kind = [0, 0, 0, 0, 0], show = c.e < .5 ? c.i : c.i + 1, side = W / H < 1 ? .28 : .62 * min(1, W / H / 1.6); kind[SUN[only === 'home' ? NAMES[show % NAMES.length] : only]] = 1;
     const off = c.e < .5 ? -c.e : 1 - c.e, disc = [side + off * 7 - (lx * .05 + spin * .8), W / H < 1 ? .5 : .42, W / H < 1 ? .27 : .43, 0];
-    const la = c.yaw - spin - .62, ld = norm([sin(la) * .8, .86, cos(la) * .8]), LV = lightView(c.f, ld), fog = [c.d + (only === 'home' ? 34 : 60), only === 'home' && show === 4 ? .0022 : .0085, -16];
+    const la = c.yaw - spin - .62, ld = norm([sin(la) * .8, .86, cos(la) * .8]), LV = lightView(c.f, ld), fog = [c.d + (only === 'home' ? 34 : 60), only === 'home' && show === last ? .0022 : .0085, -16];
     const finale = last ? smooth(.25, .95, p - last + 1) : 0, turnBy = a => { const q = (.5 - a) % TAU; return q < -PI ? q + TAU : q; };
     const list = []; for (const [i, s] of isles.entries()) { if (s.st.length) s.up = max(0, s.up - dt * .55);
       const base = M(T(sin(s.a) * (last ? RING : 0), s.y - s.up * s.up * 75 + sin(time * .55 + i * 2) * .45, cos(s.a) * (last ? RING : 0)), RY(s.a + turnBy(s.a) * finale)); s.base = base;
@@ -320,7 +369,7 @@ o=vec4(pow(max(c,0.),vec3(.4545)),1);}`);
     let u = solid.u; gl.useProgram(solid.p); skyU(u); gl.uniformMatrix4fv(u.V, false, c.V); gl.uniformMatrix4fv(u.L, false, LV); gl.uniform3fv(u.cam, c.cam); gl.uniform3fv(u.ld, ld); gl.uniform3fv(u.key, v3(12)); gl.uniform3fv(u.up, v3(15)); gl.uniform3fv(u.down, v3(18)); gl.uniform3fv(u.fog, fog); gl.uniform1f(u.shade, shadeOn); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(u.map, 0);
     draw(u.M); gl.uniform1f(u.shade, 0); gl.uniformMatrix4fv(u.M, false, S(1)); if (far) { gl.bindVertexArray(far.vao); gl.drawArrays(gl.TRIANGLES, 0, far.n); }
     const look = norm(sub(c.f, c.cam)); for (const k of sea) { const q = k.a + time * .004 * k.v, x = sin(q) * k.q, z = cos(q) * k.q; if ((x - c.cam[0]) * look[0] + (k.y - c.cam[1]) * look[1] + (z - c.cam[2]) * look[2] < -12) continue; gl.uniformMatrix4fv(u.M, false, M(T(x, k.y, z), RY(k.r), S(k.s, k.s * .8, k.s))); gl.bindVertexArray(k.m.vao); gl.drawArrays(gl.TRIANGLES, 0, k.m.n); }
-    u = back.u; gl.useProgram(back.p); skyU(u); gl.uniform1f(u.star, L[27]); gl.uniform4fv(u.kind, kind); gl.uniform2f(u.turn, (c.yaw - spin * .6) * 1.2, 0); gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(sparks.vao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS);
+    u = back.u; gl.useProgram(back.p); skyU(u); gl.uniform1f(u.star, L[27]); gl.uniform4fv(u.kind, kind.slice(0, 4)); gl.uniform1f(u.iris, kind[4]); gl.uniform2f(u.turn, (c.yaw - spin * .6) * 1.2, 0); gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(sparks.vao); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.depthFunc(gl.LESS);
     u = dots.u; gl.useProgram(dots.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.uniformMatrix4fv(u.V, false, c.V); gl.uniform1f(u.t, time); gl.uniform1f(u.px, canvas.height * .62 * c.k / 2); gl.uniform3fv(u.c, v3(24)); gl.bindVertexArray(sparks.vao); for (const s of isles) { if (s.up > .5) continue; gl.uniformMatrix4fv(u.M, false, s.base); gl.drawArrays(gl.POINTS, 0, sparks.n); } gl.depthMask(true); gl.bindVertexArray(null);
     /* the ghost talks */
     { const text = says[near] || ''; if (text && text !== told) { say.textContent = told = text; since = 0; } if (time > 1.4 && abs(p - near) < .08) since += dt; const on = text ? (1 - smooth(.06, .2, abs(p - near))) * smooth(0, .3, since) * (1 - smooth(6.5, 7, since)) : 0; say.style.opacity = on.toFixed(2);
