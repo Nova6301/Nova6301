@@ -49,7 +49,7 @@
     const e1 = 1 - exp(-dt * 4); lx = mix(lx, mx, e1); ly = mix(ly, my, e1); intro = min(1, intro + dt / 2.2);
     s.size(max(2, Math.round(W * scale)), max(2, Math.round(H * scale))); const q = last = pose(), list = [], open = 1 - (1 - intro) ** 3;
     const on = id => (q.a.id === id ? 1 - q.t : 0) + (q.b.id === id ? q.t : 0), any = OB.reduce((v, o) => v + on(o.id), 0);
-    const az = q.az + turnA + lx * .16 + (1 - open) * .5, el = clamp(q.el - ly * .06, .03, 1.3), d = q.d * (1 + (1 - open) * .25), eye = add(q.look, [sin(az) * cos(el), sin(el), cos(az) * cos(el)], d), rig = (q.az + turnA * .5) * .72, turn = v => dir(RY(rig), v);
+    /* in the group the camera stays in front, so it cannot run into an instrument */ const hand = turnA * (home ? mix(.08, 1, min(1, any)) : 1), az = q.az + hand + lx * .16 + (1 - open) * .5, el = clamp(q.el - ly * .06, .03, 1.3), d = q.d * (1 + (1 - open) * .25), eye = add(q.look, [sin(az) * cos(el), sin(el), cos(az) * cos(el)], d), rig = (q.az + hand * .5) * .72, turn = v => dir(RY(rig), v);
     for (const [i, o] of OB.entries()) {
       const w = on(o.id), e0 = (q.a.id === o.id ? q.a.e * (1 - q.t) : 0) + (q.b.id === o.id ? q.b.e * q.t : 0); o.e = mix(o.e, e0, 1 - exp(-dt * 9)); if (o.e < .001) o.e = 0; const ev = o.e; const lone = any - w, want = home ? (hot ? (hot === o.id ? 1.12 : .30) : 1) : 1; o.lit = mix(o.lit, want, 1 - exp(-dt * 7));
       const k = o.k, fast = 2.6; k.spin += dt * (o.id === 'khub' ? fast * (1 - ev * .75) : 0); k.play += dt * 3.49 * (1 - ev * .6); k.iris = mix(k.iris, clamp(.42 + .42 * sin(time * .7) * .6 + lx * .3, 0, 1), 1 - exp(-dt * 3)); k.focus = mix(k.focus, lx * .8 + ev * .6, 1 - exp(-dt * 2)); k.arm = mix(-.13, -.30, (time * .012) % 1);
