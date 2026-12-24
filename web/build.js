@@ -108,6 +108,8 @@ function khubPage(t, p) {
 ${faq(t, t.faq, id[3])}`, end(t, p, t.foot, t.footP));
 }
 const put = (f, s) => { const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
+/* Kadraj reads this to find and check a new version of itself */
+put('download/kadraj.json', JSON.stringify({ version: PROJECTS.find(p => p.id === 'kadraj').version, sha256: sum(PROJECTS.find(p => p.id === 'kadraj')) }) + '\n');
 for (const t of [tr, en]) {
   const d = t.dir.slice(1);
   put(path.join(d, 'index.html'), homePage(t));
