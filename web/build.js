@@ -25,13 +25,16 @@ function head(t, id, title, desc, ld) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${meta}<meta name="theme-color" content="${{ khub: '#1d2834', kadraj: '#33240f', kcord: '#28223b', 'k-music': '#3b1512' }[id] || '#383532'}">
+${meta}<meta name="theme-color" content="${'#eceef0'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/style.css"><script src="/boot.js"></script>${title ? '<script src="/type.js" defer></script><script src="/stage.js" defer></script><script src="/models.js" defer></script><script src="/page.js" defer></script>' : ''}
 </head>`;
 }
 const header = (t, id) => `<a class="skip" href="#main">${t.skip}</a>
 <header class="top"><a class="logo" href="${clean(t.dir)}" aria-label="Klydo"${id === '' ? ' aria-current="page"' : ''}>${word('Klydo')}</a><nav aria-label="${HOME[t.lang].projects}">${PROJECTS.map(p => `<a href="${t.dir}/${p.id}"${p.id === id ? ' aria-current="page"' : ''}>${p.name}</a>`).join('')}</nav><a class="gh" href="${ME}">GitHub</a><a class="lang" href="${clean((t.other === 'en' ? '/en' : '') + (id ? '/' + id : ''))}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherAria}">${t.otherName}</a></header>`;
+/* the names of the products are set in the letters of the logo */
+const name = (n, cls = 'nm') => `<span class="vh">${n}</span>${word(n, cls)}`;
+const foot = (t, id, links = [], note = '') => { const v = LIVE[t.lang]; return `<footer><div class="wrap"><a class="logo" href="${clean(t.dir)}" aria-label="Klydo">${word('Klydo')}</a><div><h2>${v.products}</h2>${PROJECTS.map(p => `<a href="${t.dir}/${p.id}">${p.name}</a>`).join('')}</div><div><h2>${v.links}</h2><a href="${ME}">GitHub</a>${links.map(f => `<a href="${f[1]}">${f[0]}</a>`).join('')}<a href="${clean((t.other === 'en' ? '/en' : '') + (id ? '/' + id : ''))}" hreflang="${t.other}" lang="${t.other}">${v.other}</a></div><p class="small">${[note, HOME[t.lang].foot].filter((x, i, a) => x && a.indexOf(x) === i).join('<br>')}</p></div></footer>`; };
 /* a still picture of an instrument, taken from the film; shown until the film runs, or instead of it */
 const still = (id, o = lazy, cls = 'still') => `<picture><source media="(max-aspect-ratio:1/1)" srcset="/img/still/${id}${cls ? '-m' : ''}.webp"><img class="${cls}" src="/img/still/${id}.webp" width="1600" height="1000" alt="" ${o}></picture>`;
 const wires = '<svg class="wires" aria-hidden="true">' + '<g><path/><circle r="5"/></g>'.repeat(4) + '</svg>';
@@ -48,23 +51,26 @@ function homePage(t) {
 ${header(t, '')}
 <main id="main">
 <section class="show" data-film="home">${still('home', 'fetchpriority="high"')}<h1 class="lead1"><span class="vh">${v.title}. </span>${v.lead}</h1>
-${PROJECTS.map(p => { const x = p[t.lang]; return `<div class="act c-${p.id}"><span data-name="${p.id}" hidden>${p.name}</span>
-<div class="say"><h2><b>${p.name}</b>${x.line}</h2><p class="cta"><a class="go" href="${p.href}">${x.go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div>
+${PROJECTS.map(p => { const x = p[t.lang]; return `<div class="act c-${p.id}">
+<div class="say"><h2>${name(p.name)}</h2><p>${x.line}</p><p class="cta"><a class="go" href="${p.href}">${x.go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div>
 <ul class="tags">${x.parts.map((q, i) => `<li class="tag t${i + 1}" data-part="${q[0]}"><b>${q[1]}</b><span>${q[2]}</span></li>`).join('')}</ul>${wires}</div>`; }).join('\n')}
 <nav class="index" aria-label="${h.projects}">${PROJECTS.map(p => `<a class="c-${p.id}" href="#${p.id}" data-id="${p.id}"><b>${p.name}</b><span>${p[t.lang].kind}</span></a>`).join('')}<button type="button" class="hold2" data-play="${v.play}" aria-label="${v.pause}" hidden><i></i></button></nav></section>
-<section class="rows wrap">${PROJECTS.map(p => { const x = p[t.lang]; return `<article class="c-${p.id} rv" id="${p.id}"><a class="shot2" href="${t.dir}/${p.id}" tabindex="-1" aria-hidden="true">${pic(p, t.lang).replace(/alt="[^"]*"/, 'alt=""')}</a><div><h2>${p.name}</h2><p>${x.text.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta"><a class="go" href="${p.href}">${x.go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div></article>`; }).join('\n')}</section>
-<section class="who wrap" id="who"><h2>${v.whoT}</h2><div>${h.about.map(p => `<p>${p}</p>`).join('')}<p class="cta"><a class="go" href="${ME}">${v.github}</a></p><p class="small">${h.foot}</p></div></section>
+<section class="rows wrap">${PROJECTS.map(p => { const x = p[t.lang]; return `<article class="c-${p.id} rv" id="${p.id}"><a class="shot2" href="${t.dir}/${p.id}" tabindex="-1" aria-hidden="true">${pic(p, t.lang).replace(/alt="[^"]*"/, 'alt=""')}</a><div><h2>${name(p.name)}</h2><p>${x.text.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta"><a class="go" href="${p.href}">${x.go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div></article>`; }).join('\n')}</section>
+<section class="band wrap split table"><h2>${v.tableT}</h2><table><thead><tr>${v.tableH.map(x => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${PROJECTS.map(p => `<tr><td><a href="${t.dir}/${p.id}">${p.name}</a></td>${p[t.lang].spec.map((x, i) => `<td data-h="${v.tableH[i + 1]}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
+<section class="band tint"><div class="wrap split"><h2>${v.trustT}</h2><dl class="trust">${v.trust.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div></section>
+<section class="band wrap split" id="who"><h2>${v.aboutT}</h2><div class="about">${v.about.map(p => `<p>${p}</p>`).join('')}<p class="cta"><a class="go" href="${ME}">${v.github}</a></p></div></section>
 </main>
+${foot(t, '')}
 </body>
 </html>
 `;
 }
 /* top of a project page: its instrument */
-const hero = (t, p, lead, cta, small) => `<section class="act short c-${p.id}" data-short data-film="${p.id}"><div class="pin"><span data-name="${p.id}" hidden>${p.name}</span>${still(p.id, 'fetchpriority="high"')}<div class="say"><h1><b>${p.name}</b>${p[t.lang].line}</h1><p>${lead.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta">${cta}</p><p class="small">${small}</p></div></div></section>
+const hero = (t, p, lead, cta, small) => `<section class="act short c-${p.id}" data-short data-film="${p.id}"><div class="pin">${still(p.id, 'fetchpriority="high"')}<div class="say"><h1>${name(p.name)}</h1><p class="line">${p[t.lang].line}</p><p>${lead.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta">${cta}</p><p class="small">${small}</p></div></div></section>
 <section class="wrap shot rv">${pic(p, t.lang)}</section>`;
 const faq = (t, list, id) => `<section class="band wrap split" id="${id}"><h2>${t.faqT}</h2><div>${list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
-const end = (t, p, links, note) => `<nav class="others wrap" aria-label="${HOME[t.lang].others}">${PROJECTS.filter(x => x !== p).map(x => `<a class="c-${x.id}" href="${t.dir}/${x.id}">${still(x.id, lazy, '')}<b>${x.name}</b><span>${x[t.lang].kind}</span></a>`).join('')}</nav>
-<footer class="wrap"><p><a href="${clean(t.dir)}">Klydo</a>${links.map(f => `<a href="${f[1]}">${f[0]}</a>`).join('')}</p><p class="small">${note}</p></footer>`;
+const end = (t, p, links, note) => `<nav class="others wrap" aria-label="${HOME[t.lang].others}">${PROJECTS.filter(x => x !== p).map(x => `<a href="${t.dir}/${x.id}">${still(x.id, lazy, '')}<b>${name(x.name)}</b><span>${x[t.lang].kind}</span></a>`).join('')}</nav>
+${foot(t, p.id, links, note)}`;
 const page = (t, p, headHtml, top, body, tail) => headHtml + `
 <body class="c-${p.id} page">
 ${header(t, p.id)}
@@ -112,7 +118,7 @@ for (const t of [tr, en]) {
   put(path.join(d, 'index.html'), homePage(t));
   for (const p of PROJECTS) put(path.join(d, p.id + '.html'), p.own ? khubPage(t, p) : projectPage(t, p));
 }
-put('404.html', head(tr) + `\n<body class="c-klydo page nf">\n${header(tr, null)}\n<main id="main" class="wrap"><h1>${tr.nfT}</h1><p>${tr.nfP}</p><p class="cta"><a class="go" href="/">${tr.nfB}</a><a class="more" href="/en" lang="en">${en.nfT}. ${en.nfB}</a></p></main>\n</body>\n</html>\n`);
+put('404.html', head(tr) + `\n<body class="c-klydo page nf">\n${header(tr, null)}\n<main id="main" class="wrap"><h1>${tr.nfT}</h1><p>${tr.nfP}</p><p class="cta"><a class="go" href="/">${tr.nfB}</a><a class="more" href="/en" lang="en">${en.nfT}. ${en.nfB}</a></p></main>\n${foot(tr, '')}\n</body>\n</html>\n`);
 put('favicon.svg', MARK);
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 const day = new Date().toISOString().slice(0, 10), pages = ['', ...PROJECTS.map(p => p.id)];
