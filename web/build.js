@@ -1,5 +1,5 @@
 // Writes the website into ../site, in Turkish and English. Run: node web/build.js
-// Texts: home.js (home page), projects.js (the projects), khub.js (the long Khub page). The big letters: type.js. Movement: motion.js (boot.js decides if it runs). Look: style.css
+// Texts: home.js (home page), projects.js (the projects), khub.js (the long Khub page). The letters: type.js. The film: stage.js (light and materials), models.js (the instruments), page.js (camera); boot.js decides if it runs. Look: style.css
 const fs = require('fs'), path = require('path'), { HOME, PROJECTS } = require('./projects.js'), { tr, en, GH, DL } = require('./khub.js'), { LIVE } = require('./home.js'), { word } = require('./type.js');
 const OUT = path.join(__dirname, '..', 'site'), BASE = 'https://klydo-hub.vercel.app', ME = 'https://github.com/Nova6301';
 const MARK = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#ffc53d"/><path fill="#17131f" d="M19 17h9v30h-9zM31 32l12-15h11L42 32l12 15H43z"/></svg>';
@@ -25,15 +25,16 @@ function head(t, id, title, desc, ld) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${meta}<meta name="theme-color" content="${{ khub: '#5b95ff', kadraj: '#f5a81c', kcord: '#a68bff', 'k-music': '#ff5a4a' }[id] || '#e9e6df'}">
+${meta}<meta name="theme-color" content="${{ khub: '#1d2834', kadraj: '#33240f', kcord: '#28223b', 'k-music': '#3b1512' }[id] || '#383532'}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="icon" href="/favicon.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="stylesheet" href="/style.css"><script src="/boot.js"></script><script src="/type.js" defer></script><script src="/motion.js" defer></script>
+<link rel="stylesheet" href="/style.css"><script src="/boot.js"></script>${title ? '<script src="/type.js" defer></script><script src="/stage.js" defer></script><script src="/models.js" defer></script><script src="/page.js" defer></script>' : ''}
 </head>`;
 }
 const header = (t, id) => `<a class="skip" href="#main">${t.skip}</a>
 <header class="top"><a class="logo" href="${clean(t.dir)}" aria-label="Kovuki"${id === '' ? ' aria-current="page"' : ''}>${word('Kovuki')}</a><nav aria-label="${HOME[t.lang].projects}">${PROJECTS.map(p => `<a href="${t.dir}/${p.id}"${p.id === id ? ' aria-current="page"' : ''}>${p.name}</a>`).join('')}</nav><a class="gh" href="${ME}">GitHub</a><a class="lang" href="${clean((t.other === 'en' ? '/en' : '') + (id ? '/' + id : ''))}" hreflang="${t.other}" lang="${t.other}" aria-label="${t.otherAria}">${t.otherName}</a></header>`;
-/* a big word that motion.js takes over; without it this is a still picture. life: how it moves */
-const big = (text, life) => word(text, 'word').replace('data-text', `data-life="${life}" data-text`);
+/* a still picture of an instrument, taken from the film; shown until the film runs, or instead of it */
+const still = (id, o = lazy, cls = 'still') => `<picture><source media="(max-aspect-ratio:1/1)" srcset="/img/still/${id}${cls ? '-m' : ''}.webp"><img class="${cls}" src="/img/still/${id}.webp" width="1600" height="1000" alt="" ${o}></picture>`;
+const wires = '<svg class="wires" aria-hidden="true">' + '<g><path/><circle r="5"/></g>'.repeat(4) + '</svg>';
 const person = { '@type': 'Person', '@id': BASE + '/#kovuki', name: 'Kovuki', url: BASE + '/', sameAs: [ME] };
 const crumb = (t, p) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Kovuki', item: abs(t.lang, '') }, { '@type': 'ListItem', position: 2, name: p.name, item: abs(t.lang, p.id) }] });
 const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: strip(f[1]) } })) });
@@ -45,19 +46,23 @@ function homePage(t) {
   return head(t, '', h.title, h.desc, ld) + `
 <body class="c-kovuki home">
 ${header(t, '')}
-<main id="main">
-<section class="sheet first" data-kind="home"><div class="hold"><div class="flood" aria-hidden="true"></div><div class="open"><h1><span class="vh">${v.title}. </span>${v.lead}</h1><div class="list">${PROJECTS.map(p => `<a href="#${p.id}" data-id="${p.id}" data-text="${p.name}"><b>${p.name}</b><span>${p[t.lang].kind}</span></a>`).join('')}</div></div>${big('Kovuki', 'kovuki')}</div></section>
-${PROJECTS.map(p => `<section class="sheet c-${p.id}" data-kind="poster"><i class="mark" id="${p.id}"></i><div class="hold">${big(p.name, p.id)}<a class="shot" href="${t.dir}/${p.id}" tabindex="-1" aria-hidden="true">${pic(p, t.lang).replace(/alt="[^"]*"/, 'alt=""')}</a><div class="say"><h2><span class="vh">${p.name}: </span>${p[t.lang].line}</h2><p>${p[t.lang].text.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta"><a class="go" href="${p.href}">${p[t.lang].go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div></div></section>`).join('\n')}
-<section class="sheet dark last" data-kind="last" id="who"><div class="hold"><div class="say"><h2>${v.whoT}</h2>${h.about.map(p => `<p>${p}</p>`).join('')}<p class="cta"><a class="go" href="${ME}">${v.github}</a><a class="more" href="#main">${v.top}</a></p><p class="small">${h.foot}</p></div>${big('Kovuki', 'kovuki')}</div></section>
+<main id="main" data-film="home">
+<section class="hero3">${still('home', 'fetchpriority="high"')}<div class="open"><h1><span class="vh">${v.title}. </span>${v.lead}</h1><nav class="index" aria-label="${h.projects}">${PROJECTS.map(p => `<a class="c-${p.id}" href="#${p.id}" data-id="${p.id}"><b>${p.name}</b><span>${p[t.lang].kind}</span></a>`).join('')}</nav></div></section>
+${PROJECTS.map(p => { const x = p[t.lang]; return `<section class="act c-${p.id}" id="${p.id}"><div class="pin"><span data-name="${p.id}" hidden>${p.name}</span>${still(p.id)}
+<div class="say"><h2><b>${p.name}</b>${x.line}</h2><p>${x.text.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta"><a class="go" href="${p.href}">${x.go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div>
+<ul class="tags">${x.parts.map((q, i) => `<li class="tag t${i + 1}" data-part="${q[0]}"><b>${q[1]}</b><span>${q[2]}</span></li>`).join('')}</ul>${wires}
+<div class="more3">${pic(p, t.lang)}<div><p>${x.see}</p><p class="cta"><a class="go" href="${p.href}">${x.go}</a><a class="more" href="${t.dir}/${p.id}">${v.all}</a></p></div></div></div></section>`; }).join('\n')}
+<section class="who" id="who"><div><h2>${v.whoT}</h2>${h.about.map(p => `<p>${p}</p>`).join('')}<p class="cta"><a class="go" href="${ME}">${v.github}</a><a class="more" href="#main">${v.top}</a></p><p class="small">${h.foot}</p></div></section>
 </main>
 </body>
 </html>
 `;
 }
-/* top of a project page: its poster */
-const hero = (t, p, lead, cta, small) => `<section class="sheet" data-kind="page"><div class="hold">${big(p.name, p.id)}<div class="shot">${pic(p, t.lang, 'fetchpriority="high"')}</div><div class="say"><h1><span class="vh">${p.name}: </span>${p[t.lang].line}</h1><p>${lead.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta">${cta}</p><p class="small">${small}</p></div></div></section>`;
+/* top of a project page: its instrument */
+const hero = (t, p, lead, cta, small) => `<section class="act short c-${p.id}" data-short data-film="${p.id}"><div class="pin"><span data-name="${p.id}" hidden>${p.name}</span>${still(p.id, 'fetchpriority="high"')}<div class="say"><h1><b>${p.name}</b>${p[t.lang].line}</h1><p>${lead.replace(/Wi-Fi/g, 'Wi\u2011Fi')}</p><p class="cta">${cta}</p><p class="small">${small}</p></div></div></section>
+<section class="wrap shot rv">${pic(p, t.lang)}</section>`;
 const faq = (t, list, id) => `<section class="band wrap split" id="${id}"><h2>${t.faqT}</h2><div>${list.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
-const end = (t, p, links, note) => `<nav class="strip2" aria-label="${HOME[t.lang].others}">${PROJECTS.filter(x => x !== p).map(x => `<a class="c-${x.id}" href="${t.dir}/${x.id}"><span class="vh">${x.name}: </span>${big(x.name, x.id)}<em>${x[t.lang].kind}</em></a>`).join('')}</nav>
+const end = (t, p, links, note) => `<nav class="others wrap" aria-label="${HOME[t.lang].others}">${PROJECTS.filter(x => x !== p).map(x => `<a class="c-${x.id}" href="${t.dir}/${x.id}">${still(x.id, lazy, '')}<b>${x.name}</b><span>${x[t.lang].kind}</span></a>`).join('')}</nav>
 <footer class="wrap"><p><a href="${clean(t.dir)}">Kovuki</a>${links.map(f => `<a href="${f[1]}">${f[0]}</a>`).join('')}</p><p class="small">${note}</p></footer>`;
 const page = (t, p, headHtml, top, body, tail) => headHtml + `
 <body class="c-${p.id} page">
@@ -106,7 +111,7 @@ for (const t of [tr, en]) {
   put(path.join(d, 'index.html'), homePage(t));
   for (const p of PROJECTS) put(path.join(d, p.id + '.html'), p.own ? khubPage(t, p) : projectPage(t, p));
 }
-put('404.html', head(tr) + `\n<body class="c-kovuki page nf">\n${header(tr, null)}\n<main id="main"><section class="sheet first" data-kind="last"><div class="hold"><div class="say"><h1>${tr.nfT}</h1><p>${tr.nfP}</p><p class="cta"><a class="go" href="/">${tr.nfB}</a><a class="more" href="/en" lang="en">${en.nfT}. ${en.nfB}</a></p></div>${big('Kovuki', 'kovuki')}</div></section></main>\n</body>\n</html>\n`);
+put('404.html', head(tr) + `\n<body class="c-kovuki page nf">\n${header(tr, null)}\n<main id="main" class="wrap"><h1>${tr.nfT}</h1><p>${tr.nfP}</p><p class="cta"><a class="go" href="/">${tr.nfB}</a><a class="more" href="/en" lang="en">${en.nfT}. ${en.nfB}</a></p></main>\n</body>\n</html>\n`);
 put('favicon.svg', MARK);
 put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
 const day = new Date().toISOString().slice(0, 10), pages = ['', ...PROJECTS.map(p => p.id)];
@@ -121,7 +126,7 @@ put('vercel.json', JSON.stringify({ $schema: 'https://openapi.vercel.sh/vercel.j
   headers: [{ source: '/(.*)', headers: [['Content-Security-Policy', csp], ['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'], ['Cross-Origin-Opener-Policy', 'same-origin'], ['Cross-Origin-Resource-Policy', 'same-site'], ['Access-Control-Allow-Origin', BASE]].map(h => ({ key: h[0], value: h[1] })) },
     { source: '/download/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }] }, null, 2) + '\n');
-for (const f of ['style.css', 'boot.js', 'type.js', 'motion.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
+for (const f of ['style.css', 'boot.js', 'type.js', 'stage.js', 'models.js', 'page.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
 /* the one address that does something on the server: suggestions from Khub */
 fs.mkdirSync(path.join(OUT, 'api'), { recursive: true }); fs.copyFileSync(path.join(__dirname, 'feedback.js'), path.join(OUT, 'api', 'feedback.js'));
 console.log('site written');
