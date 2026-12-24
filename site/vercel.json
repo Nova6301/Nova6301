@@ -15,7 +15,7 @@
           "value": "klydo-dev.vercel.app"
         }
       ],
-      "destination": "https://kovuki.vercel.app/",
+      "destination": "https://klydo-hub.vercel.app/",
       "permanent": true
     },
     {
@@ -26,7 +26,29 @@
           "value": "klydo-dev.vercel.app"
         }
       ],
-      "destination": "https://kovuki.vercel.app/:path*",
+      "destination": "https://klydo-hub.vercel.app/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "kovuki.vercel.app"
+        }
+      ],
+      "destination": "https://klydo-hub.vercel.app/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "kovuki.vercel.app"
+        }
+      ],
+      "destination": "https://klydo-hub.vercel.app/:path*",
       "permanent": true
     }
   ],
@@ -68,7 +90,7 @@
         },
         {
           "key": "Access-Control-Allow-Origin",
-          "value": "https://kovuki.vercel.app"
+          "value": "https://klydo-hub.vercel.app"
         }
       ]
     },

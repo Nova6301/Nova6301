@@ -1,7 +1,7 @@
 // Writes the website into ../site, in Turkish and English. Run: node web/build.js
 // Texts: home.js (home page), projects.js (the projects), khub.js (the long Khub page). Drawings: art.js. The 3D world: world.js (boot.js decides if it runs). Behaviour: app.js. Look: style.css
 const fs = require('fs'), path = require('path'), { HOME, PROJECTS } = require('./projects.js'), { tr, en, GH, DL } = require('./khub.js'), { LIVE } = require('./home.js'), { defs, scene, box } = require('./art.js');
-const OUT = path.join(__dirname, '..', 'site'), BASE = 'https://kovuki.vercel.app', ME = 'https://github.com/Nova6301';
+const OUT = path.join(__dirname, '..', 'site'), BASE = 'https://klydo-hub.vercel.app', ME = 'https://github.com/Nova6301';
 const MARK = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#ffc53d"/><path fill="#17131f" d="M19 17h9v30h-9zM31 32l12-15h11L42 32l12 15H43z"/></svg>';
 const THEMES = ['classic', 'classiclight', 'win', 'light', 'amber', 'green'], IDS = ['kovuki', ...PROJECTS.map(p => p.id)];
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), strip = s => s.replace(/<[^>]+>/g, '');
@@ -38,7 +38,7 @@ const faqLd = list => ({ '@type': 'FAQPage', mainEntity: list.map(f => ({ '@type
 
 function homePage(t) {
   const h = HOME[t.lang], v = LIVE[t.lang], url = id => t.dir + '/' + id;
-  const ld = [{ '@type': 'WebSite', name: 'Kovuki', alternateName: 'kovuki.vercel.app', url: BASE + '/', inLanguage: ['tr', 'en'], publisher: { '@id': person['@id'] } }, person,
+  const ld = [{ '@type': 'WebSite', name: 'Kovuki', alternateName: 'klydo-hub.vercel.app', url: BASE + '/', inLanguage: ['tr', 'en'], publisher: { '@id': person['@id'] } }, person,
     { '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: abs(t.lang, p.id) })) }];
   const stop = (id, inner, extra = '') => `<section class="stop scene c-${id}" id="${id}" data-now="${id}" data-say="${v.say[id]}">${scene(id, v.say[id])}<div class="hold"><div class="intro">${inner}</div>${extra}</div></section>`;
   /* the round map: the islands stand on a ring, the pointer goes around with the flight */
@@ -121,8 +121,8 @@ put('.well-known/security.txt', `Contact: ${ME}\nExpires: ${exp.toISOString().sl
 /* only the site's own script and style files may run; nothing inline, nothing from outside, and nothing may be sent anywhere */
 const csp = "default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; upgrade-insecure-requests";
 put('vercel.json', JSON.stringify({ $schema: 'https://openapi.vercel.sh/vercel.json', framework: null, buildCommand: null, installCommand: null, outputDirectory: '.', cleanUrls: true, trailingSlash: false,
-  /* the first address of the site leads to the new one */
-  redirects: ['/', '/:path*'].map(source => ({ source, has: [{ type: 'host', value: 'klydo-dev.vercel.app' }], destination: BASE + source, permanent: true })),
+  /* the earlier addresses of the site lead to the new one */
+  redirects: ['klydo-dev.vercel.app', 'kovuki.vercel.app'].flatMap(value => ['/', '/:path*'].map(source => ({ source, has: [{ type: 'host', value }], destination: BASE + source, permanent: true }))),
   headers: [{ source: '/(.*)', headers: [['Content-Security-Policy', csp], ['Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload'], ['X-Content-Type-Options', 'nosniff'], ['X-Frame-Options', 'DENY'], ['Referrer-Policy', 'strict-origin-when-cross-origin'], ['Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()'], ['Cross-Origin-Opener-Policy', 'same-origin'], ['Cross-Origin-Resource-Policy', 'same-site'], ['Access-Control-Allow-Origin', BASE]].map(h => ({ key: h[0], value: h[1] })) },
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] }] }, null, 2) + '\n');
 for (const f of ['style.css', 'boot.js', 'world.js', 'app.js']) fs.copyFileSync(path.join(__dirname, f), path.join(OUT, f));
