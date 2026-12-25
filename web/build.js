@@ -89,10 +89,9 @@ const sum = p => require('crypto').createHash('sha256').update(fs.readFileSync(p
 function projectPage(t, p) {
   const own = p.href.startsWith('/'), x = own ? { ...p[t.lang], notes: p[t.lang].notes.map(n => [n[0], n[1].replace('%SUM%', () => sum(p))]) } : p[t.lang], n = t.lang === 'tr' ? ['ozellikler', 'sorular'] : ['features', 'questions'];
   const app = { '@type': p.type, name: p.name, url: abs(t.lang, p.id), description: x.desc, image: BASE + '/img/' + p.pic[t.lang] + '.webp', author: { '@id': person['@id'] } };
-  if (p.type === 'SoftwareSourceCode') Object.assign(app, { codeRepository: p.repo, programmingLanguage: 'Python', license: p.repo + '/blob/main/LICENSE' });
-  else Object.assign(app, { applicationCategory: p.cat, operatingSystem: p.os, ...(own ? { downloadUrl: BASE + p.href, isAccessibleForFree: true } : { sameAs: p.href }), offers: { '@type': 'Offer', price: '0', priceCurrency: t.lang === 'tr' ? 'TRY' : 'USD' } });
+  Object.assign(app, { applicationCategory: p.cat, operatingSystem: p.os, ...(own ? { downloadUrl: BASE + p.href, isAccessibleForFree: true } : p.open ? { downloadUrl: p.href, sameAs: p.open } : { downloadUrl: p.href, isAccessibleForFree: true, license: p.repo + '/blob/main/LICENSE' }), offers: { '@type': 'Offer', price: '0', priceCurrency: t.lang === 'tr' ? 'TRY' : 'USD' } });
   return page(t, p, head(t, p.id, x.title, x.desc, [person, app, crumb(t, p), faqLd(x.notes)]),
-    hero(t, p, x.text, `<a class="go" href="${p.href}">${x.go}</a><a class="more" href="${own || p.repo === p.href ? '#' + n[0] : p.repo}">${own || p.repo === p.href ? t.nav[0][1] : x.repoName}</a>`, x.sub),
+    hero(t, p, x.text, `<a class="go" href="${p.href}">${x.go}</a><a class="more" href="${p.open || '#' + n[0]}">${p.open ? x.open : t.nav[0][1]}</a>`, x.sub),
     `${x.stories ? `<section class="band wrap stories">${x.stories.map(s => `<article class="rv"><div><h2>${s[1]}</h2>${s[2].map(q => `<p>${q}</p>`).join('')}</div><img src="/img/${t.lang}/${s[0]}.webp" width="${p.size[0]}" height="${p.size[1]}" alt="${esc(s[3])}" ${lazy}></article>`).join('\n')}</section>\n` : ''}<section class="band field" id="${n[0]}"><div class="wrap feats rv">${x.groups.map(g => `<div><h2>${g[0]}</h2><ul>${g[1].map(i => `<li>${i}</li>`).join('')}</ul></div>`).join('')}</div></section>
 ${p.install ? `<section class="band wrap split"><h2>${x.installT}</h2><div><pre tabindex="0"><code>${p.install}</code></pre><p>${x.installP}</p></div></section>` : ''}
 ${faq(t, x.notes, n[1])}`, end(t, p, own ? [] : [[x.repoName, p.repo]], HOME[t.lang].foot));
