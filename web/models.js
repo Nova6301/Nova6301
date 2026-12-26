@@ -114,6 +114,12 @@
     put(new Mesh().grid(1, 1, (u, v) => [[mix(.55, 1.6, v), .45, 1.904], [0, 0, 1], [1, 0, 0], v, u].map((q, i) => i ? q : [q[0], mix(.6, .34, u), q[2]])), print(s, 1024, 256, (x, w, h) => { markK(x, 130, h / 2, 150, '#f0dcc4'); text(x, 'K MUSIC', 250, h / 2, 130, '#f0dcc4', { al: 'left', sp: 14, w: 700 }); }), up(0));
     return model(P, { box: [[-2.45, 0, -1.9, 2.45, 1.55, 1.9], [-2.45, 0, -1.9, 2.45, 3.8, 1.9]], h: 1.5, marks: { record: e => [PX - 1.2, 1.03 + 2.7 * e, .8], mat: e => [PX - 1.4, 1.0 + 2.05 * e, .5], platter: e => [PX + 1.5, .9 + 1.4 * e, .7], motor: e => [PX - .4, .85 + .75 * e, .4], arm: e => [AX, AY + 1.9 * e, AZ + .1], body: e => [-2.1, .5, 1.88] } });
   };
+  /* the studio behind the instruments: a curved wall of upright fins whose tops run like a wave, with tubes of light between them */
+  const studio = s => {
+    const fins = new Mesh(), tubes = [], R = 16.5, N = 58, A = 1.32; for (let i = 0; i < N; i++) { const f = i / (N - 1) * 2 - 1, a = f * A, h = 7.6 + 2.3 * sin(f * 5.2 + .6) + 1.1 * sin(f * 12.5), out = .55 * sin(f * 9 + 1.2); if (i % 8 === 5) { tubes.push({ a, h: h * .92, f }); continue; } fins.in(M(RY(-a), T(0, h / 2, -R + out)), m => m.box(.46, h, .62, .05, .03)); }
+    const tube = new Mesh().box(.085, 1, .085, .04, .012); return { fins: s.bake(fins), tube: s.bake(tube), tubes: tubes.map(t => ({ ...t, m: M(RY(-t.a), T(0, t.h / 2, -R + .1), S(1, t.h, 1)) })) };
+  };
+  root.STUDIO = studio;
   root.MODELS = { cooler, lens, phones, deck };
   root.MODELKIT = { X, print, text, ringText, markK, band, disc, tube, screw, model, FONT };
 })(this);
